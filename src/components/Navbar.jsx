@@ -58,9 +58,9 @@ const Navbar = () => {
 
     return (
         <>
-            <nav style={navStyles}>
-                <div style={containerStyle}>
-                    <NavLink to="/" style={logoStyle}>
+            <nav style={navStyles} className="navbar">
+                <div style={containerStyle} className="navbar-container">
+                    <NavLink to="/" style={logoStyle} className="navbar-logo">
                         anything<span style={{ fontWeight: 300 }}>ventures</span>
                     </NavLink>
 

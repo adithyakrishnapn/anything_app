@@ -37,13 +37,13 @@ const Footer = () => {
                         <h4 className="footer-heading">Contact</h4>
                         <ul className="footer-links">
                             <li className="footer-contact-item">
-                                <Mail size={16} /> hello@agencystudio.com
+                                <Mail size={16} /> anythingventures.info@gmail.com
                             </li>
-                            <li className="social-links">
+                            {/* <li className="social-links">
                                 <a href="#" className="social-link"><Instagram size={20} /></a>
                                 <a href="#" className="social-link"><Twitter size={20} /></a>
                                 <a href="#" className="social-link"><Linkedin size={20} /></a>
-                            </li>
+                            </li> */}
                         </ul>
                     </div>
                 </div>

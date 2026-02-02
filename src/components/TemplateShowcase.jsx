@@ -48,7 +48,7 @@ const TemplateShowcase = () => {
     const filteredTemplates = filter === 'All' ? templates : templates.filter(t => t.category === filter);
 
     return (
-        <section className="section-padding" style={{ background: '#f5f5f7' }}>
+        <section className="section-padding templates-section" style={{ background: '#f5f5f7' }}>
             <div className="container">
                 <div style={{ textAlign: 'center', marginBottom: '3rem' }}>
                     <h2 style={{ fontSize: '2.5rem', marginBottom: '1rem' }}>Premium Templates</h2>
@@ -78,7 +78,7 @@ const TemplateShowcase = () => {
                     </div>
                 </div>
 
-                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(500px, 1fr))', gap: '2rem' }}>
+                <div className="templates-grid" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(500px, 1fr))', gap: '2rem' }}>
                     <AnimatePresence mode="popLayout">
                         {filteredTemplates.map((template) => (
                             <TemplateCard key={template.id} template={template} />

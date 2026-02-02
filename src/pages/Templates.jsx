@@ -38,7 +38,7 @@ const Templates = () => {
                 If the user wants a full page, reusing the component is efficient.
             */}
 
-            <div style={{ marginTop: '-4rem' }}>
+            <div className="templates-showcase-wrap" style={{ marginTop: '-4rem' }}>
                 <TemplateShowcase />
             </div>
 

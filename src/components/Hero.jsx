@@ -5,7 +5,7 @@ import { Link } from 'react-router-dom';
 
 const Hero = () => {
     return (
-        <section style={{
+        <section className="hero" style={{
             minHeight: '100vh',
             display: 'flex',
             alignItems: 'center',
@@ -21,14 +21,14 @@ const Hero = () => {
                 <div style={{ position: 'absolute', bottom: '10%', left: '10%', width: '400px', height: '400px', background: '#f0f9ff', borderRadius: '50%', filter: 'blur(80px)', opacity: 0.5 }} />
             </div>
 
-            <div className="container" style={{ position: 'relative', zIndex: 1, textAlign: 'center' }}>
+            <div className="container hero-container" style={{ position: 'relative', zIndex: 1, textAlign: 'center' }}>
                 <motion.div
                     initial={{ opacity: 0, y: 30 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ duration: 0.8 }}
                     style={{ maxWidth: '900px', margin: '0 auto' }}
                 >
-                    <div style={{
+                    <div className="hero-badge" style={{
                         display: 'inline-flex',
                         alignItems: 'center',
                         gap: '8px',
@@ -42,7 +42,7 @@ const Hero = () => {
                         <span style={{ fontSize: '0.85rem', fontWeight: 500, color: '#666' }}>Accepting new clients for 2026</span>
                     </div>
 
-                    <h1 style={{
+                    <h1 className="hero-title" style={{
                         fontSize: 'clamp(3rem, 6vw, 5rem)',
                         fontWeight: 800,
                         color: '#111',
@@ -60,7 +60,7 @@ const Hero = () => {
                         </span>
                     </h1>
 
-                    <p style={{
+                    <p className="hero-desc" style={{
                         fontSize: '1.25rem',
                         color: '#666',
                         maxWidth: '700px',
@@ -71,7 +71,7 @@ const Hero = () => {
                         No bloat, no builders—just clean code and results.
                     </p>
 
-                    <div style={{ display: 'flex', flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: '1rem', flexWrap: 'wrap' }}>
+                    <div className="hero-actions" style={{ display: 'flex', flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: '1rem', flexWrap: 'wrap' }}>
                         <Link to="/book-demo" style={{ textDecoration: 'none' }}>
                             <motion.button
                                 whileHover={{ scale: 1.05 }}
@@ -120,9 +120,9 @@ const Hero = () => {
 
 
                     {/* Social/Trust Proof */}
-                    <div style={{ marginTop: '4rem', paddingTop: '2rem', borderTop: '1px solid #f5f5f5', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '1.5rem', opacity: 0.6 }}>
+                    <div className="hero-trust" style={{ marginTop: '4rem', paddingTop: '2rem', borderTop: '1px solid #f5f5f5', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '1.5rem', opacity: 0.6 }}>
                         <span style={{ fontSize: '0.9rem', color: '#888' }}>Trusted by businesses in</span>
-                        <div style={{ display: 'flex', gap: '2rem', filter: 'grayscale(100%)', opacity: 0.7 }}>
+                        <div className="hero-trust-list" style={{ display: 'flex', gap: '2rem', filter: 'grayscale(100%)', opacity: 0.7 }}>
                             {/* Simple text placeholders for logos for now */}
                             <span style={{ fontWeight: 600, color: '#444' }}>Technology</span>
                             <span style={{ fontWeight: 600, color: '#444' }}>Healthcare</span>
