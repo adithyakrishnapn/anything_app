@@ -1,7 +1,10 @@
 import React, { useState } from 'react';
+import { Helmet } from 'react-helmet-async';
 import { motion } from 'framer-motion';
 import { Calendar, Mail, User, Briefcase, MessageSquare, Send } from 'lucide-react';
 import { sendEmail } from '../components/EmailJs';
+import { siteUrl } from '../helper/SiteHelper';
+
 const BookDemo = () => {
     const [formState, setFormState] = useState({
         name: '',
@@ -62,6 +65,32 @@ const BookDemo = () => {
                 flexDirection: 'column'
             }}
         >
+            <Helmet>
+                <title>Book a Free Demo | anythingventures</title>
+                <meta
+                    name="description"
+                    content="Schedule a free 30-minute consultation with anythingventures. Get a custom website strategy and demo tailored to your business."
+                />
+                <meta
+                    name="keywords"
+                    content="book demo, free consultation, website strategy, web design call, project inquiry, digital agency consultation"
+                />
+                <link rel="canonical" href={`${siteUrl}/book-demo`} />
+                <meta property="og:title" content="Book a Free Demo | anythingventures" />
+                <meta
+                    property="og:description"
+                    content="Schedule a free consultation and receive a tailored website strategy for your business."
+                />
+                <meta property="og:url" content={`${siteUrl}/book-demo`} />
+                <meta property="og:type" content="website" />
+                <meta property="og:site_name" content="anythingventures" />
+                <meta name="twitter:card" content="summary_large_image" />
+                <meta name="twitter:title" content="Book a Free Demo | anythingventures" />
+                <meta
+                    name="twitter:description"
+                    content="Schedule a free consultation and receive a tailored website strategy for your business."
+                />
+            </Helmet>
             <section className="section-padding" style={{ flex: 1, display: 'flex', alignItems: 'center' }}>
                 <div className="container">
                     <div style={{

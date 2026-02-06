@@ -1,7 +1,11 @@
 import React from 'react';
+import { Helmet } from 'react-helmet-async';
 import { motion } from 'framer-motion';
 import { Monitor, Smartphone, Code, Megaphone, CheckCircle2, ArrowRight } from 'lucide-react';
 import CTA from '../components/CTA';
+import { siteUrl } from '../helper/SiteHelper';
+
+
 
 const Services = () => {
     const services = [
@@ -58,6 +62,32 @@ const Services = () => {
             exit={{ opacity: 0 }}
             transition={{ duration: 0.5 }}
         >
+            <Helmet>
+                <title>Services | Web Design, Apps, SEO & Software | anythingventures</title>
+                <meta
+                    name="description"
+                    content="Explore anythingventures services: website design, app development, custom software, and SEO-driven digital marketing."
+                />
+                <meta
+                    name="keywords"
+                    content="web design services, website development, app development, custom software, SEO marketing, digital agency, React development, ecommerce development"
+                />
+                <link rel="canonical" href={`${siteUrl}/services`} />
+                <meta property="og:title" content="Services | anythingventures" />
+                <meta
+                    property="og:description"
+                    content="Websites, apps, custom software, and SEO marketing tailored to your business goals."
+                />
+                <meta property="og:url" content={`${siteUrl}/services`} />
+                <meta property="og:type" content="website" />
+                <meta property="og:site_name" content="anythingventures" />
+                <meta name="twitter:card" content="summary_large_image" />
+                <meta name="twitter:title" content="Services | anythingventures" />
+                <meta
+                    name="twitter:description"
+                    content="Websites, apps, custom software, and SEO marketing tailored to your business goals."
+                />
+            </Helmet>
             {/* Header */}
             <section className="section-padding services-hero">
                 <div className="container" style={{ textAlign: 'center' }}>

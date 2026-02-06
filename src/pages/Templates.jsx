@@ -1,9 +1,13 @@
 import React from 'react';
+import { Helmet } from 'react-helmet-async';
 import { motion } from 'framer-motion';
 import TemplateShowcase from '../components/TemplateShowcase';
 import CTA from '../components/CTA';
+import { siteUrl } from '../helper/SiteHelper';
+
 
 const Templates = () => {
+
     return (
         <motion.main
             initial={{ opacity: 0 }}
@@ -11,6 +15,32 @@ const Templates = () => {
             exit={{ opacity: 0 }}
             transition={{ duration: 0.5 }}
         >
+            <Helmet>
+                <title>Templates | Premium Website Templates | anythingventures</title>
+                <meta
+                    name="description"
+                    content="Browse premium, conversion-optimized website templates designed for speed, aesthetics, and growth."
+                />
+                <meta
+                    name="keywords"
+                    content="website templates, premium templates, landing page templates, conversion focused design, fast websites, customizable templates"
+                />
+                <link rel="canonical" href={`${siteUrl}/templates`} />
+                <meta property="og:title" content="Premium Templates | anythingventures" />
+                <meta
+                    property="og:description"
+                    content="Conversion-focused templates built for speed, aesthetics, and brand customization."
+                />
+                <meta property="og:url" content={`${siteUrl}/templates`} />
+                <meta property="og:type" content="website" />
+                <meta property="og:site_name" content="anythingventures" />
+                <meta name="twitter:card" content="summary_large_image" />
+                <meta name="twitter:title" content="Premium Templates | anythingventures" />
+                <meta
+                    name="twitter:description"
+                    content="Conversion-focused templates built for speed, aesthetics, and brand customization."
+                />
+            </Helmet>
             <section style={{
                 padding: '8rem 0 4rem 0',
                 background: '#f5f5f7',

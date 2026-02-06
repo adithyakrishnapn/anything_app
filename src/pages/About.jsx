@@ -1,9 +1,12 @@
 import React from 'react';
+import { Helmet } from 'react-helmet-async';
 import { motion } from 'framer-motion';
 import { Globe2, Users, Rocket, Clock } from 'lucide-react';
 import CTA from '../components/CTA';
+import { siteUrl } from '../helper/SiteHelper';
 
 const About = () => {
+
     return (
         <motion.main
             initial={{ opacity: 0 }}
@@ -11,6 +14,32 @@ const About = () => {
             exit={{ opacity: 0 }}
             transition={{ duration: 0.5 }}
         >
+            <Helmet>
+                <title>About | anythingventures Web Development Studio</title>
+                <meta
+                    name="description"
+                    content="Learn how anythingventures combines global talent with premium standards to build high-quality digital products for businesses."
+                />
+                <meta
+                    name="keywords"
+                    content="about web development studio, global talent, India web agency, premium web design, product development team, business-first development"
+                />
+                <link rel="canonical" href={`${siteUrl}/about`} />
+                <meta property="og:title" content="About anythingventures" />
+                <meta
+                    property="og:description"
+                    content="Global talent. Premium standards. Learn how we help businesses grow with world-class development."
+                />
+                <meta property="og:url" content={`${siteUrl}/about`} />
+                <meta property="og:type" content="website" />
+                <meta property="og:site_name" content="anythingventures" />
+                <meta name="twitter:card" content="summary_large_image" />
+                <meta name="twitter:title" content="About anythingventures" />
+                <meta
+                    name="twitter:description"
+                    content="Global talent. Premium standards. Learn how we help businesses grow with world-class development."
+                />
+            </Helmet>
             {/* Hero */}
             <section className="section-padding" style={{
                 background: '#f9f9f9',
