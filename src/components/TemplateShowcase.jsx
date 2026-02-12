@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { ExternalLink, Eye, Loader } from 'lucide-react';
+import { title } from 'framer-motion/client';
 
 const TemplateShowcase = () => {
     const [filter, setFilter] = useState('All');
@@ -41,6 +42,13 @@ const TemplateShowcase = () => {
             category: 'Local Services',
             url: 'https://fastidious-alfajores-dbae63.netlify.app/',
             color: '#84fab0'
+        },
+        {
+            id: 6,
+            title: 'Game Cafe',
+            category: 'Restaurant',
+            url: 'https://fastidious-begonia-911f81.netlify.app/',
+            color: '#ffecd2'
         },
     ];
 
