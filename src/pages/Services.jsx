@@ -3,6 +3,7 @@ import { Helmet } from 'react-helmet-async';
 import { motion } from 'framer-motion';
 import { Monitor, Smartphone, Code, Megaphone, CheckCircle2, ArrowRight } from 'lucide-react';
 import CTA from '../components/CTA';
+import Clients from '../components/Clients';
 import { siteUrl } from '../helper/SiteHelper';
 
 
@@ -167,6 +168,8 @@ const Services = () => {
                     </div>
                 </div>
             </section>
+
+            <Clients />
 
             <CTA />
         </motion.main>

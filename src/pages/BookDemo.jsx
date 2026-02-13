@@ -3,6 +3,7 @@ import { Helmet } from 'react-helmet-async';
 import { motion } from 'framer-motion';
 import { Calendar, Mail, User, Briefcase, MessageSquare, Send } from 'lucide-react';
 import { sendEmail } from '../components/EmailJs';
+import Clients from '../components/Clients';
 import { siteUrl } from '../helper/SiteHelper';
 
 const BookDemo = () => {
@@ -287,6 +288,8 @@ const BookDemo = () => {
                     </div>
                 </div>
             </section>
+
+            <Clients />
         </motion.main>
     );
 };

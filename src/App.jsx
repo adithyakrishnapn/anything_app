@@ -6,6 +6,12 @@ import Services from './pages/Services';
 import About from './pages/About';
 import Templates from './pages/Templates';
 import BookDemo from './pages/BookDemo';
+import AdminLogin from './pages/AdminLogin';
+import NotFound from './pages/NotFound';
+import Blogs from './pages/Blogs';
+import Blog from './pages/Blog';
+import AddBlog from './pages/AddBlog';
+import ProtectedRoute from './components/ProtectedRoute';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
 import Preloader from './components/Preloader';
@@ -32,6 +38,26 @@ function App() {
                         <Route path="/about" element={<About />} />
                         <Route path="/templates" element={<Templates />} />
                         <Route path="/book-demo" element={<BookDemo />} />
+                        <Route path="/blogs" element={<Blogs />} />
+                        <Route path="/blogs/:slug" element={<Blog />} />
+                        <Route
+                            path="/addblog"
+                            element={
+                                <ProtectedRoute>
+                                    <AddBlog />
+                                </ProtectedRoute>
+                            }
+                        />
+                        <Route
+                            path="/addblog/:blogId"
+                            element={
+                                <ProtectedRoute>
+                                    <AddBlog />
+                                </ProtectedRoute>
+                            }
+                        />
+                        <Route path="/adminlogin" element={<AdminLogin />} />
+                        <Route path="*" element={<NotFound />} />
                         {/* Fallback route or templates route could be added here */}
                     </Routes>
                     <Footer />

@@ -3,6 +3,7 @@ import { Helmet } from 'react-helmet-async';
 import { motion } from 'framer-motion';
 import TemplateShowcase from '../components/TemplateShowcase';
 import CTA from '../components/CTA';
+import Clients from '../components/Clients';
 import { siteUrl } from '../helper/SiteHelper';
 
 
@@ -71,6 +72,8 @@ const Templates = () => {
             <div className="templates-showcase-wrap" style={{ marginTop: '-4rem' }}>
                 <TemplateShowcase />
             </div>
+
+            <Clients />
 
             <CTA />
         </motion.main>

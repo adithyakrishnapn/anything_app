@@ -6,6 +6,7 @@ import TemplateShowcase from '../components/TemplateShowcase';
 import WhyChooseUs from '../components/WhyChooseUs';
 import Process from '../components/Process';
 import CTA from '../components/CTA';
+import Clients from '../components/Clients';
 import { siteUrl } from '../helper/SiteHelper';
 
 
@@ -42,6 +43,7 @@ const Home = () => {
       <Hero />
       <Services />
       <TemplateShowcase />
+      <Clients />
       <WhyChooseUs />
       <Process />
       <CTA />

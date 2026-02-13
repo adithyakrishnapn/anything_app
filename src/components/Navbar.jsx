@@ -1,12 +1,16 @@
 import React, { useState, useEffect } from 'react';
 import { Menu, X, ArrowRight } from 'lucide-react';
-import { NavLink, useLocation } from 'react-router-dom';
+import { NavLink, useLocation, useNavigate } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
+import { apiPost } from '../lib/api';
+import { clearAccessToken, isAuthed } from '../lib/auth';
 
 const Navbar = () => {
     const [isOpen, setIsOpen] = useState(false);
     const [scrolled, setScrolled] = useState(false);
     const location = useLocation();
+    const navigate = useNavigate();
+    const [authed, setAuthed] = useState(isAuthed());
 
     useEffect(() => {
         const handleScroll = () => {
@@ -18,13 +22,27 @@ const Navbar = () => {
 
     useEffect(() => {
         setIsOpen(false);
+        setAuthed(isAuthed());
     }, [location]);
+
+    const handleLogout = async () => {
+        try {
+            await apiPost('/auth/logout');
+        } catch (err) {
+            // Ignore logout failures, continue to clear local state.
+        } finally {
+            clearAccessToken();
+            setAuthed(false);
+            navigate('/adminlogin');
+        }
+    };
 
     const navLinks = [
         { name: 'Home', path: '/' },
         { name: 'Services', path: '/services' },
         { name: 'About', path: '/about' },
         { name: 'Templates', path: '/templates' },
+        { name: 'Blog', path: '/blogs' },
     ];
 
     const navStyles = {
@@ -81,23 +99,34 @@ const Navbar = () => {
                                 </NavLink>
                             </li>
                         ))}
-                        <NavLink to="/book-demo" style={{ textDecoration: 'none' }}>
-                            <button style={{
-                                background: '#111',
-                                color: '#fff',
-                                padding: '0.8rem 1.5rem',
-                                borderRadius: '50px',
-                                fontSize: '0.9rem',
-                                fontWeight: 500,
-                                transition: 'transform 0.2s',
-                                cursor: 'pointer'
-                            }}
-                                onMouseEnter={e => e.target.style.transform = 'scale(1.05)'}
-                                onMouseLeave={e => e.target.style.transform = 'scale(1)'}
-                            >
-                                Get Started
-                            </button>
-                        </NavLink>
+                        {authed ? (
+                            <>
+                                <NavLink to="/addblog" className="navbar-admin-link">
+                                    Admin
+                                </NavLink>
+                                <button type="button" className="navbar-logout-button" onClick={handleLogout}>
+                                    Logout
+                                </button>
+                            </>
+                        ) : (
+                            <NavLink to="/book-demo" style={{ textDecoration: 'none' }}>
+                                <button style={{
+                                    background: '#111',
+                                    color: '#fff',
+                                    padding: '0.8rem 1.5rem',
+                                    borderRadius: '50px',
+                                    fontSize: '0.9rem',
+                                    fontWeight: 500,
+                                    transition: 'transform 0.2s',
+                                    cursor: 'pointer'
+                                }}
+                                    onMouseEnter={e => e.target.style.transform = 'scale(1.05)'}
+                                    onMouseLeave={e => e.target.style.transform = 'scale(1)'}
+                                >
+                                    Get Started
+                                </button>
+                            </NavLink>
+                        )}
                     </ul>
 
                     {/* Mobile Toggle */}
@@ -155,24 +184,65 @@ const Navbar = () => {
                                     </NavLink>
                                 </li>
                             ))}
+                            {authed && (
+                                <li>
+                                    <NavLink
+                                        to="/addblog"
+                                        onClick={() => setIsOpen(false)}
+                                        style={{
+                                            fontSize: '1.5rem',
+                                            fontWeight: 600,
+                                            color: '#111',
+                                            display: 'block'
+                                        }}
+                                    >
+                                        Admin
+                                    </NavLink>
+                                </li>
+                            )}
                             <div style={{ paddingTop: '2rem', borderTop: '1px solid #f0f0f0', width: '100%' }}>
-                                <NavLink to="/book-demo" onClick={() => setIsOpen(false)} style={{ textDecoration: 'none' }}>
-                                    <button style={{
-                                        width: '100%',
-                                        background: '#111',
-                                        color: '#fff',
-                                        padding: '1rem',
-                                        borderRadius: '12px',
-                                        fontSize: '1.1rem',
-                                        fontWeight: 600,
-                                        display: 'flex',
-                                        alignItems: 'center',
-                                        justifyContent: 'center',
-                                        gap: '10px'
-                                    }}>
-                                        Get Started <ArrowRight size={20} />
+                                {authed ? (
+                                    <button
+                                        type="button"
+                                        onClick={() => {
+                                            setIsOpen(false);
+                                            handleLogout();
+                                        }}
+                                        style={{
+                                            width: '100%',
+                                            background: '#fee2e2',
+                                            color: '#b91c1c',
+                                            padding: '1rem',
+                                            borderRadius: '12px',
+                                            fontSize: '1.1rem',
+                                            fontWeight: 600,
+                                            display: 'flex',
+                                            alignItems: 'center',
+                                            justifyContent: 'center',
+                                            gap: '10px'
+                                        }}
+                                    >
+                                        Logout
                                     </button>
-                                </NavLink>
+                                ) : (
+                                    <NavLink to="/book-demo" onClick={() => setIsOpen(false)} style={{ textDecoration: 'none' }}>
+                                        <button style={{
+                                            width: '100%',
+                                            background: '#111',
+                                            color: '#fff',
+                                            padding: '1rem',
+                                            borderRadius: '12px',
+                                            fontSize: '1.1rem',
+                                            fontWeight: 600,
+                                            display: 'flex',
+                                            alignItems: 'center',
+                                            justifyContent: 'center',
+                                            gap: '10px'
+                                        }}>
+                                            Get Started <ArrowRight size={20} />
+                                        </button>
+                                    </NavLink>
+                                )}
                             </div>
                         </ul>
                     </motion.div>
