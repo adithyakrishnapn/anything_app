@@ -1,13 +1,37 @@
 import { SitemapStream, streamToPromise } from 'sitemap';
 import { createWriteStream } from 'fs';
 
-const links = [
+const baseLinks = [
     { url: '/', changefreq: 'weekly', priority: 1.0 },
     { url: '/about', changefreq: 'monthly', priority: 0.8 },
     { url: '/services', changefreq: 'weekly', priority: 0.9 },
     { url: '/templates', changefreq: 'weekly', priority: 0.9 },
     { url: '/book-demo', changefreq: 'monthly', priority: 0.7 },
+    { url: '/blogs', changefreq: 'weekly', priority: 0.85 },
 ];
+
+let blogLinks = [];
+
+try {
+    const apiUrl = process.env.VITE_API_BASE_URL;
+    const response = await fetch(`${apiUrl}/blogs?limit=1000`);
+    if (response.ok) {
+        const data = await response.json();
+        const blogs = data.items || data || [];
+        blogLinks = blogs
+            .filter(blog => blog.status === 'published' && blog.slug)
+            .map(blog => ({
+                url: `/blogs/${blog.slug}`,
+                changefreq: 'monthly',
+                priority: 0.75,
+            }));
+        console.log(`✅ Fetched ${blogLinks.length} published blogs`);
+    }
+} catch (err) {
+    console.warn(`⚠️ Could not fetch blogs for sitemap: ${err.message}`);
+}
+
+const links = [...baseLinks, ...blogLinks];
 
 const sitemap = new SitemapStream({
   hostname: 'https://www.anythingventures.in',
@@ -20,4 +44,4 @@ links.forEach(link => sitemap.write(link));
 sitemap.end();
 
 await streamToPromise(sitemap);
-console.log('✅ Sitemap generated');
+console.log(`✅ Sitemap generated with ${links.length} URLs`);
