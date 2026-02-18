@@ -50,7 +50,7 @@ const Hero = () => {
                         marginBottom: '1.5rem',
                         letterSpacing: '-1.5px'
                     }}>
-                        Websites that turn <br style={{ display: 'none', '@media (min-width: 768px)': { display: 'block' } }} />
+                        Websites that turn <br className="hero-line-break" />
                         <span style={{
                             background: 'linear-gradient(90deg, #111, #666)',
                             WebkitBackgroundClip: 'text',
@@ -132,6 +132,17 @@ const Hero = () => {
                     </div>
                 </motion.div>
             </div>
+
+            <style>{`
+                .hero-line-break {
+                    display: none;
+                }
+                @media (min-width: 768px) {
+                    .hero-line-break {
+                        display: block;
+                    }
+                }
+            `}</style>
         </section>
     );
 };
