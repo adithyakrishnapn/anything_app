@@ -966,6 +966,12 @@ button {
   gap: 2rem;
 }
 
+@media (min-width: 1024px) {
+  .blogs-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
 .blogs-card {
   background: #ffffff;
   border-radius: 20px;
