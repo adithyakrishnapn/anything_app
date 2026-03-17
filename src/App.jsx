@@ -15,6 +15,7 @@ import ProtectedRoute from './components/ProtectedRoute';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
 import Preloader from './components/Preloader';
+import ScrollToTop from './components/ScrollToTop';
 
 function App() {
     const [loading, setLoading] = useState(true);
@@ -31,6 +32,7 @@ function App() {
                     animate={{ opacity: 1 }}
                     transition={{ duration: 0.8 }}
                 >
+                    <ScrollToTop />
                     <Navbar />
                     <Routes>
                         <Route path="/" element={<Home />} />

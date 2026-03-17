@@ -42,7 +42,7 @@ const Navbar = () => {
         { name: 'Services', path: '/services' },
         { name: 'About', path: '/about' },
         { name: 'Templates', path: '/templates' },
-        { name: 'Blog', path: '/blogs' },
+        { name: 'Blogs', path: '/blogs' },
     ];
 
     const navStyles = {
