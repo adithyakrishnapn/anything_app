@@ -3,6 +3,7 @@ import { Helmet } from 'react-helmet-async';
 import { Link, useLocation, useParams } from 'react-router-dom';
 import ReactMarkdown from 'react-markdown';
 import { apiGet } from '../lib/api';
+import { siteUrl } from '../helper/SiteHelper';
 
 function Blog() {
     const { slug } = useParams();
@@ -10,10 +11,6 @@ function Blog() {
     const [blog, setBlog] = useState(null);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState('');
-
-    const siteUrl = useMemo(() => {
-        return import.meta.env.VITE_SITE_URL || window.location.origin;
-    }, []);
 
     useEffect(() => {
         const loadBlog = async () => {

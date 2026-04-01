@@ -4,3 +4,9 @@
 
 [build.environment]
   NPM_FLAGS = "--legacy-peer-deps"
+
+[[redirects]]
+  from = "https://anythingventures.in/*"
+  to = "https://www.anythingventures.in/:splat"
+  status = 301
+  force = true

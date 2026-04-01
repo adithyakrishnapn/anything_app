@@ -65,18 +65,19 @@ function AddBlog() {
             if (!blogId) return;
 
             try {
-                const data = await apiGet(`/blogs/${blogId}`);
-                setPostId(data?._id || data?.id || blogId);
+                const data = await apiGet(`/blogs/id/${blogId}`);
+                const blog = data?.blog || data;
+                setPostId(blog?._id || blog?.id || blogId);
                 setFormState({
-                    title: data?.title || '',
-                    slug: data?.slug || blogId,
-                    excerpt: data?.excerpt || '',
-                    content: data?.content || '',
-                    tags: Array.isArray(data?.tags) ? data.tags.join(', ') : '',
-                    coverImage: data?.coverImage || '',
-                    status: data?.status || 'draft',
-                    seoTitle: data?.seoTitle || '',
-                    seoDescription: data?.seoDescription || ''
+                    title: blog?.title || '',
+                    slug: blog?.slug || '',
+                    excerpt: blog?.excerpt || '',
+                    content: blog?.content || '',
+                    tags: Array.isArray(blog?.tags) ? blog.tags.join(', ') : '',
+                    coverImage: blog?.coverImage || '',
+                    status: blog?.status || 'draft',
+                    seoTitle: blog?.seoTitle || '',
+                    seoDescription: blog?.seoDescription || ''
                 });
                 setSlugLocked(true);
             } catch (err) {

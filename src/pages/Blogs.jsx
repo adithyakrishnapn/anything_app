@@ -1,18 +1,15 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Helmet } from 'react-helmet-async';
 import { Link, useLocation } from 'react-router-dom';
 import { apiDelete, apiGet } from '../lib/api';
 import { isAuthed } from '../lib/auth';
+import { siteUrl } from '../helper/SiteHelper';
 
 function Blogs() {
     const location = useLocation();
     const [posts, setPosts] = useState([]);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState('');
-
-    const siteUrl = useMemo(() => {
-        return import.meta.env.VITE_SITE_URL || window.location.origin;
-    }, []);
 
     useEffect(() => {
         const loadBlogs = async () => {

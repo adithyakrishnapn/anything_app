@@ -13,19 +13,28 @@ const baseLinks = [
 let blogLinks = [];
 
 try {
-    const apiUrl = process.env.VITE_API_BASE_URL;
-    const response = await fetch(`${apiUrl}/blogs?limit=1000`);
-    if (response.ok) {
-        const data = await response.json();
-        const blogs = data.items || data || [];
-        blogLinks = blogs
-            .filter(blog => blog.status === 'published' && blog.slug)
-            .map(blog => ({
-                url: `/blogs/${blog.slug}`,
-                changefreq: 'monthly',
-                priority: 0.75,
-            }));
-        console.log(`✅ Fetched ${blogLinks.length} published blogs`);
+    const apiBaseUrl =
+        process.env.SITEMAP_API_BASE_URL ||
+        process.env.VITE_SITEMAP_API_BASE_URL ||
+        process.env.VITE_API_BASE_URL;
+
+    if (!apiBaseUrl) {
+        console.warn('⚠️ SITEMAP_API_BASE_URL or VITE_SITEMAP_API_BASE_URL or VITE_API_BASE_URL is not set. Skipping blog URLs in sitemap.');
+    } else {
+        const normalizedApiBaseUrl = apiBaseUrl.replace(/\/$/, '');
+        const response = await fetch(`${normalizedApiBaseUrl}/blogs?limit=1000`);
+        if (response.ok) {
+            const data = await response.json();
+            const blogs = data.items || data || [];
+            blogLinks = blogs
+                .filter(blog => blog.status === 'published' && blog.slug)
+                .map(blog => ({
+                    url: `/blogs/${blog.slug}`,
+                    changefreq: 'monthly',
+                    priority: 0.75,
+                }));
+            console.log(`✅ Fetched ${blogLinks.length} published blogs`);
+        }
     }
 } catch (err) {
     console.warn(`⚠️ Could not fetch blogs for sitemap: ${err.message}`);
