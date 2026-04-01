@@ -22,8 +22,23 @@ try {
         console.warn('⚠️ SITEMAP_API_BASE_URL or VITE_SITEMAP_API_BASE_URL or VITE_API_BASE_URL is not set. Skipping blog URLs in sitemap.');
     } else {
         const normalizedApiBaseUrl = apiBaseUrl.replace(/\/$/, '');
-        const response = await fetch(`${normalizedApiBaseUrl}/blogs?limit=1000`);
-        if (response.ok) {
+        const candidates = [
+            `${normalizedApiBaseUrl}/blogs?limit=1000`,
+            `${normalizedApiBaseUrl}/api/blogs?limit=1000`
+        ];
+
+        let response;
+        for (const candidate of candidates) {
+            const current = await fetch(candidate);
+            if (current.ok) {
+                response = current;
+                break;
+            }
+        }
+
+        if (!response) {
+            console.warn('⚠️ Could not fetch blogs from /blogs or /api/blogs. Skipping blog URLs in sitemap.');
+        } else {
             const data = await response.json();
             const blogs = data.items || data || [];
             blogLinks = blogs

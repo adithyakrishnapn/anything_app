@@ -101,9 +101,22 @@ async function fetchBlogs() {
     }
 
     const normalizedApiBaseUrl = apiBaseUrl.replace(/\/$/, '');
-    const response = await fetch(`${normalizedApiBaseUrl}/blogs?limit=1000`);
-    if (!response.ok) {
-        throw new Error(`Blog fetch failed with status ${response.status}`);
+    const candidates = [
+        `${normalizedApiBaseUrl}/blogs?limit=1000`,
+        `${normalizedApiBaseUrl}/api/blogs?limit=1000`
+    ];
+
+    let response;
+    for (const candidate of candidates) {
+        const current = await fetch(candidate);
+        if (current.ok) {
+            response = current;
+            break;
+        }
+    }
+
+    if (!response) {
+        throw new Error('Blog fetch failed for both /blogs and /api/blogs');
     }
 
     const data = await response.json();
