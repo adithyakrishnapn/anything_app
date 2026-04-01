@@ -90,33 +90,40 @@ async function writeRoutePage(indexHtml, routeMeta) {
 }
 
 async function fetchBlogs() {
-    const apiBaseUrl =
+    const configuredApiBaseUrl =
         process.env.SITEMAP_API_BASE_URL ||
         process.env.VITE_SITEMAP_API_BASE_URL ||
         process.env.VITE_API_BASE_URL;
 
-    if (!apiBaseUrl) {
-        console.warn('⚠️ Blog SEO pages skipped: API base URL env var is not set.');
-        return [];
-    }
-
-    const normalizedApiBaseUrl = apiBaseUrl.replace(/\/$/, '');
-    const candidates = [
-        `${normalizedApiBaseUrl}/blogs?limit=1000`,
-        `${normalizedApiBaseUrl}/api/blogs?limit=1000`
-    ];
+    const baseCandidates = [
+        configuredApiBaseUrl,
+        'https://anything-server.onrender.com',
+        'https://anythingapi.onrender.com'
+    ].filter(Boolean);
 
     let response;
-    for (const candidate of candidates) {
-        const current = await fetch(candidate);
-        if (current.ok) {
-            response = current;
+    for (const base of baseCandidates) {
+        const normalizedBase = base.replace(/\/$/, '');
+        const candidates = [
+            `${normalizedBase}/blogs?limit=1000`,
+            `${normalizedBase}/api/blogs?limit=1000`
+        ];
+
+        for (const candidate of candidates) {
+            const current = await fetch(candidate);
+            if (current.ok) {
+                response = current;
+                break;
+            }
+        }
+
+        if (response) {
             break;
         }
     }
 
     if (!response) {
-        throw new Error('Blog fetch failed for both /blogs and /api/blogs');
+        throw new Error('Blog fetch failed for configured API hosts and fallback hosts');
     }
 
     const data = await response.json();

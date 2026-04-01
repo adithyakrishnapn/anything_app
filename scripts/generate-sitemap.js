@@ -13,43 +13,52 @@ const baseLinks = [
 let blogLinks = [];
 
 try {
-    const apiBaseUrl =
+    const configuredApiBaseUrl =
         process.env.SITEMAP_API_BASE_URL ||
         process.env.VITE_SITEMAP_API_BASE_URL ||
         process.env.VITE_API_BASE_URL;
 
-    if (!apiBaseUrl) {
-        console.warn('⚠️ SITEMAP_API_BASE_URL or VITE_SITEMAP_API_BASE_URL or VITE_API_BASE_URL is not set. Skipping blog URLs in sitemap.');
-    } else {
-        const normalizedApiBaseUrl = apiBaseUrl.replace(/\/$/, '');
-        const candidates = [
-            `${normalizedApiBaseUrl}/blogs?limit=1000`,
-            `${normalizedApiBaseUrl}/api/blogs?limit=1000`
+    const baseCandidates = [
+        configuredApiBaseUrl,
+        'https://anything-server.onrender.com',
+        'https://anythingapi.onrender.com'
+    ].filter(Boolean);
+
+    let response;
+    let resolvedUrl = '';
+
+    for (const base of baseCandidates) {
+        const normalizedBase = base.replace(/\/$/, '');
+        const endpointCandidates = [
+            `${normalizedBase}/blogs?limit=1000`,
+            `${normalizedBase}/api/blogs?limit=1000`
         ];
 
-        let response;
-        for (const candidate of candidates) {
+        for (const candidate of endpointCandidates) {
             const current = await fetch(candidate);
             if (current.ok) {
                 response = current;
+                resolvedUrl = candidate;
                 break;
             }
         }
 
-        if (!response) {
-            console.warn('⚠️ Could not fetch blogs from /blogs or /api/blogs. Skipping blog URLs in sitemap.');
-        } else {
-            const data = await response.json();
-            const blogs = data.items || data || [];
-            blogLinks = blogs
-                .filter(blog => blog.status === 'published' && blog.slug)
-                .map(blog => ({
-                    url: `/blogs/${blog.slug}`,
-                    changefreq: 'monthly',
-                    priority: 0.75,
-                }));
-            console.log(`✅ Fetched ${blogLinks.length} published blogs`);
-        }
+        if (response) break;
+    }
+
+    if (!response) {
+        console.warn('⚠️ Could not fetch blogs from configured API hosts. Skipping blog URLs in sitemap.');
+    } else {
+        const data = await response.json();
+        const blogs = data.items || data || [];
+        blogLinks = blogs
+            .filter(blog => blog.status === 'published' && blog.slug)
+            .map(blog => ({
+                url: `/blogs/${blog.slug}`,
+                changefreq: 'monthly',
+                priority: 0.75,
+            }));
+        console.log(`✅ Fetched ${blogLinks.length} published blogs from ${resolvedUrl}`);
     }
 } catch (err) {
     console.warn(`⚠️ Could not fetch blogs for sitemap: ${err.message}`);
