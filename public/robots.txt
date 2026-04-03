@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://www.anythingventures.in/sitemap.xml
+Sitemap: https://anything-server.onrender.com/sitemap.xml
