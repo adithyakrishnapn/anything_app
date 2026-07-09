@@ -11,11 +11,13 @@ import NotFound from './pages/NotFound';
 import Blogs from './pages/Blogs';
 import Blog from './pages/Blog';
 import AddBlog from './pages/AddBlog';
+import AdminDashboard from './pages/AdminDashboard';
 import ProtectedRoute from './components/ProtectedRoute';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
 import Preloader from './components/Preloader';
 import ScrollToTop from './components/ScrollToTop';
+import RouteAnalytics from './components/RouteAnalytics';
 
 function App() {
     const [loading, setLoading] = useState(true);
@@ -33,6 +35,7 @@ function App() {
                     transition={{ duration: 0.8 }}
                 >
                     <ScrollToTop />
+                    <RouteAnalytics />
                     <Navbar />
                     <Routes>
                         <Route path="/" element={<Home />} />
@@ -42,6 +45,14 @@ function App() {
                         <Route path="/book-demo" element={<BookDemo />} />
                         <Route path="/blogs" element={<Blogs />} />
                         <Route path="/blogs/:slug" element={<Blog />} />
+                        <Route
+                            path="/admin"
+                            element={
+                                <ProtectedRoute>
+                                    <AdminDashboard />
+                                </ProtectedRoute>
+                            }
+                        />
                         <Route
                             path="/addblog"
                             element={

@@ -5,6 +5,7 @@ import { Calendar, Mail, User, Briefcase, MessageSquare, Send } from 'lucide-rea
 import { sendEmail } from '../components/EmailJs';
 import Clients from '../components/Clients';
 import { siteUrl } from '../helper/SiteHelper';
+import { apiPost } from '../lib/api';
 
 const BookDemo = () => {
     const [formState, setFormState] = useState({
@@ -39,8 +40,36 @@ const BookDemo = () => {
         setErrors({});
         setSending(true);
         try {
-            await sendEmail({ from_name: formState.name, email: formState.email, message: formState.message, industry: formState.industry });
+            const leadPayload = {
+                name: formState.name,
+                email: formState.email,
+                industry: formState.industry,
+                message: formState.message,
+                source: 'book-demo',
+                status: 'new'
+            };
+
+            const [leadResult, emailResult] = await Promise.allSettled([
+                apiPost('/leads', leadPayload),
+                sendEmail({
+                    from_name: formState.name,
+                    email: formState.email,
+                    message: formState.message,
+                    industry: formState.industry,
+                    subject: `New consultation request from ${formState.name}`,
+                    lead_name: formState.name
+                })
+            ]);
+
+            if (leadResult.status === 'rejected' && emailResult.status === 'rejected') {
+                throw new Error('Failed to send request. Please try again later.');
+            }
+
             setSubmitted(true);
+
+            if (leadResult.status === 'rejected') {
+                setServerError('Your message was sent, but the lead record could not be saved right now.');
+            }
         } catch (err) {
             console.error('Send failed', err);
             setServerError('Failed to send request. Please try again later.');

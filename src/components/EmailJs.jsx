@@ -9,6 +9,9 @@ export const sendEmail = (props) => {
         message: props.message,
         reply_to: props.email,
         industry: props.industry,
+        subject: props.subject || 'New message from Anything Ventures',
+        lead_name: props.lead_name || props.name,
+        lead_company: props.lead_company,
     };
 
     // Return the promise so callers can handle UI state and errors

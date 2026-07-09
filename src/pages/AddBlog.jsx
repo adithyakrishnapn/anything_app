@@ -1,4 +1,5 @@
 import React, { useEffect, useMemo, useState } from 'react';
+import { Helmet } from 'react-helmet-async';
 import { useLocation, useNavigate, useParams } from 'react-router-dom';
 import ReactMarkdown from 'react-markdown';
 import { apiDelete, apiGet, apiPost, apiPut } from '../lib/api';
@@ -198,6 +199,11 @@ function AddBlog() {
 
     return (
         <main className="add-blog section-padding">
+            <Helmet>
+                <title>Blog Editor | Anything Ventures</title>
+                <meta name="robots" content="noindex,nofollow" />
+                <meta name="googlebot" content="noindex,nofollow" />
+            </Helmet>
             <div className="add-blog-shell">
                 <div className="add-blog-header">
                     <p className="add-blog-kicker">Admin Draft</p>

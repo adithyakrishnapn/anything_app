@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
+import { Helmet } from 'react-helmet-async';
 import { apiPost } from '../lib/api';
 import { setAccessToken } from '../lib/auth';
 
@@ -36,7 +37,7 @@ function AdminLogin() {
             }
 
             setAccessToken(data.accessToken);
-            const next = location.state?.from || '/addblog';
+            const next = location.state?.from || '/admin';
             navigate(next, { replace: true });
         } catch (err) {
             setError(err?.message || 'Unable to sign in. Please try again.');
@@ -47,6 +48,11 @@ function AdminLogin() {
 
     return (
         <section className="admin-login section-padding">
+            <Helmet>
+                <meta name="robots" content="noindex,nofollow" />
+                <meta name="googlebot" content="noindex,nofollow" />
+                <title>Admin Login | Anything Ventures</title>
+            </Helmet>
             <div className="admin-login-shell">
                 <div className="admin-login-card">
                     <div className="admin-login-header">

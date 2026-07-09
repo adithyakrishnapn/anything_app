@@ -101,8 +101,8 @@ const Navbar = () => {
                         ))}
                         {authed ? (
                             <>
-                                <NavLink to="/addblog" className="navbar-admin-link">
-                                    Admin
+                                <NavLink to="/admin" className="navbar-admin-link">
+                                    Dashboard
                                 </NavLink>
                                 <button type="button" className="navbar-logout-button" onClick={handleLogout}>
                                     Logout
@@ -187,7 +187,7 @@ const Navbar = () => {
                             {authed && (
                                 <li>
                                     <NavLink
-                                        to="/addblog"
+                                        to="/admin"
                                         onClick={() => setIsOpen(false)}
                                         style={{
                                             fontSize: '1.5rem',
@@ -196,7 +196,7 @@ const Navbar = () => {
                                             display: 'block'
                                         }}
                                     >
-                                        Admin
+                                        Dashboard
                                     </NavLink>
                                 </li>
                             )}

@@ -1,4 +1,9 @@
 User-agent: *
 Allow: /
+Disallow: /admin
+Disallow: /admin/
+Disallow: /adminlogin
+Disallow: /addblog
+Disallow: /addblog/
 
-Sitemap: https://anything-server.onrender.com/sitemap.xml
+Sitemap: https://www.anythingventures.in/sitemap.xml
