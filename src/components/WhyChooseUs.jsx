@@ -1,5 +1,7 @@
+'use client';
+
 import React from 'react';
-import { motion } from 'framer-motion';
+import { motion as Motion } from 'framer-motion';
 import { CheckCircle2, Zap, Code2, MessageSquare } from 'lucide-react';
 
 const WhyChooseUs = () => {
@@ -50,7 +52,7 @@ const WhyChooseUs = () => {
                         pointerEvents: 'none'
                     }} />
 
-                    <motion.div
+                    <Motion.div
                         initial={{ opacity: 0, y: 20 }}
                         whileInView={{ opacity: 1, y: 0 }}
                         viewport={{ once: true }}
@@ -61,7 +63,7 @@ const WhyChooseUs = () => {
                         <p style={{ color: '#ccc', maxWidth: '600px', margin: '0 auto' }}>
                             We don't just build websites; we build business tools.
                         </p>
-                    </motion.div>
+                    </Motion.div>
 
                     <div style={{
                         display: 'grid',
@@ -71,7 +73,7 @@ const WhyChooseUs = () => {
                         zIndex: 1
                     }}>
                         {features.map((feature, index) => (
-                            <motion.div
+                            <Motion.div
                                 key={index}
                                 initial={{ opacity: 0, y: 20 }}
                                 whileInView={{ opacity: 1, y: 0 }}
@@ -88,7 +90,7 @@ const WhyChooseUs = () => {
                                 <div style={{ marginBottom: '1.5rem' }}>{feature.icon}</div>
                                 <h3 style={{ fontSize: '1.25rem', marginBottom: '0.8rem', fontWeight: 600 }}>{feature.title}</h3>
                                 <p style={{ color: '#aaa', fontSize: '0.95rem', lineHeight: 1.6 }}>{feature.desc}</p>
-                            </motion.div>
+                            </Motion.div>
                         ))}
                     </div>
                 </div>

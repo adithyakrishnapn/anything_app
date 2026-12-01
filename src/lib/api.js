@@ -1,8 +1,11 @@
 import { clearAccessToken, getAccessToken, setAccessToken } from './auth';
 
-const API_BASE_URL = import.meta.env.VITE_API_BASE_URL;
+const API_BASE_URL = process.env.NEXT_PUBLIC_API_BASE_URL;
 
 const buildUrl = (path) => {
+    if (!API_BASE_URL) {
+        throw new Error('Set NEXT_PUBLIC_API_BASE_URL to the Anything server URL.');
+    }
     if (!path) return API_BASE_URL;
     return path.startsWith('/') ? `${API_BASE_URL}${path}` : `${API_BASE_URL}/${path}`;
 };
@@ -24,7 +27,7 @@ const refreshAccessToken = async () => {
             return data.accessToken;
         }
         return null;
-    } catch (err) {
+    } catch {
         return null;
     }
 };
@@ -43,7 +46,10 @@ export const apiFetch = async (path, options = {}) => {
     const token = getAccessToken();
     const headers = new Headers(options.headers || {});
 
-    if (!headers.has('Content-Type') && !(options.body instanceof FormData)) {
+    if (
+        !headers.has('Content-Type') &&
+        !(typeof FormData !== 'undefined' && options.body instanceof FormData)
+    ) {
         headers.set('Content-Type', 'application/json');
     }
 

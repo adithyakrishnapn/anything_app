@@ -1160,7 +1160,8 @@ button {
 
 .blog-detail-cover {
   width: 100%;
-  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
   border-radius: 24px;
   margin-bottom: 2rem;
   box-shadow: 0 24px 50px rgba(15, 23, 42, 0.12);

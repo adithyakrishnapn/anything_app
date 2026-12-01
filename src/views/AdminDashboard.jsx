@@ -1,6 +1,6 @@
+'use client';
+
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
-import { Helmet } from 'react-helmet-async';
-import { motion } from 'framer-motion';
 import {
     ArrowUpRight,
     BarChart3,
@@ -22,7 +22,6 @@ import {
 } from 'lucide-react';
 import { apiDelete, apiGet, apiPost, apiPut } from '../lib/api';
 import { sendEmail } from '../components/EmailJs';
-import { siteUrl } from '../helper/SiteHelper';
 
 const blankLead = {
     name: '',
@@ -248,14 +247,6 @@ function AdminDashboard() {
 
     return (
         <main className="admin-dashboard">
-            <Helmet>
-                <title>Admin Dashboard | Anything Ventures</title>
-                <meta name="robots" content="noindex,nofollow" />
-                <meta name="googlebot" content="noindex,nofollow" />
-                <meta name="description" content="Private Anything Ventures admin dashboard for leads, visits, and follow-ups." />
-                <link rel="canonical" href={`${siteUrl}/admin`} />
-            </Helmet>
-
             <div className="admin-dashboard-shell">
                 <section className="admin-hero panel-surface">
                     <div>

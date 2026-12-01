@@ -1,5 +1,5 @@
 import React from 'react';
-import { Link } from 'react-router-dom';
+import Link from 'next/link';
 
 function NotFound() {
     return (
@@ -12,10 +12,10 @@ function NotFound() {
                         The link may be outdated or the page moved. Let us guide you back to the main site.
                     </p>
                     <div className="not-found-actions">
-                        <Link className="not-found-primary" to="/">
+                        <Link className="not-found-primary" href="/">
                             Back to Home
                         </Link>
-                        <Link className="not-found-secondary" to="/services">
+                        <Link className="not-found-secondary" href="/services">
                             View Services
                         </Link>
                     </div>

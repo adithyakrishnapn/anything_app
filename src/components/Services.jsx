@@ -1,5 +1,7 @@
+'use client';
+
 import React from 'react';
-import { motion } from 'framer-motion';
+import { motion as Motion } from 'framer-motion';
 import { Stethoscope, Utensils, Wrench, Store } from 'lucide-react';
 
 const Services = () => {
@@ -26,7 +28,7 @@ const Services = () => {
                     gap: '2rem'
                 }}>
                     {industries.map((item, index) => (
-                        <motion.div
+                        <Motion.div
                             key={index}
                             whileHover={{ y: -10, boxShadow: '0 20px 40px rgba(0,0,0,0.08)' }}
                             transition={{ type: "spring", stiffness: 300 }}
@@ -54,7 +56,7 @@ const Services = () => {
                             </div>
                             <h3 style={{ fontSize: '1.5rem', marginBottom: '0.8rem' }}>{item.title}</h3>
                             <p style={{ color: '#666', lineHeight: 1.5 }}>{item.desc}</p>
-                        </motion.div>
+                        </Motion.div>
                     ))}
                 </div>
             </div>

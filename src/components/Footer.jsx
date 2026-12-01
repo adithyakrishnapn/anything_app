@@ -1,6 +1,6 @@
 import React from 'react';
-import { Link } from 'react-router-dom';
-import { Instagram, Twitter, Linkedin, Mail } from 'lucide-react';
+import Link from 'next/link';
+import { Mail } from 'lucide-react';
 
 const Footer = () => {
     return (
@@ -17,20 +17,20 @@ const Footer = () => {
                     <div>
                         <h4 className="footer-heading">Services</h4>
                         <ul className="footer-links">
-                            <li><Link to="/services">Web Design</Link></li>
-                            <li><Link to="/services">Development</Link></li>
-                            <li><Link to="/services">SEO Optimization</Link></li>
-                            <li><Link to="/services">Maintenance</Link></li>
+                            <li><Link href="/services">Web Design</Link></li>
+                            <li><Link href="/services">Development</Link></li>
+                            <li><Link href="/services">SEO Optimization</Link></li>
+                            <li><Link href="/services">Maintenance</Link></li>
                         </ul>
                     </div>
 
                     <div>
                         <h4 className="footer-heading">Company</h4>
                         <ul className="footer-links">
-                            <li><Link to="/about">About Us</Link></li>
-                            <li><Link to="/">Our Process</Link></li>
-                            <li><Link to="/templates">Templates</Link></li>
-                            <li><Link to="/book-demo">Contact</Link></li>
+                            <li><Link href="/about">About Us</Link></li>
+                            <li><Link href="/">Our Process</Link></li>
+                            <li><Link href="/templates">Templates</Link></li>
+                            <li><Link href="/book-demo">Contact</Link></li>
                         </ul>
                     </div>
 

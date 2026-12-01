@@ -1,6 +1,8 @@
+'use client';
+
 import emailjs from '@emailjs/browser';
 
-emailjs.init(import.meta.env.VITE_EMAILJS_PUBLIC_KEY);
+emailjs.init(process.env.NEXT_PUBLIC_EMAILJS_PUBLIC_KEY);
 
 export const sendEmail = (props) => {
     const templateParams = {
@@ -15,5 +17,9 @@ export const sendEmail = (props) => {
     };
 
     // Return the promise so callers can handle UI state and errors
-    return emailjs.send(import.meta.env.VITE_EMAILJS_SERVICE_ID, import.meta.env.VITE_EMAILJS_TEMPLATE_ID, templateParams);
+    return emailjs.send(
+        process.env.NEXT_PUBLIC_EMAILJS_SERVICE_ID,
+        process.env.NEXT_PUBLIC_EMAILJS_TEMPLATE_ID,
+        templateParams
+    );
 };

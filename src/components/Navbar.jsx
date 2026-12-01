@@ -1,16 +1,19 @@
+'use client';
+
 import React, { useState, useEffect } from 'react';
 import { Menu, X, ArrowRight } from 'lucide-react';
-import { NavLink, useLocation, useNavigate } from 'react-router-dom';
-import { motion, AnimatePresence } from 'framer-motion';
+import Link from 'next/link';
+import { usePathname, useRouter } from 'next/navigation';
+import { motion as Motion, AnimatePresence } from 'framer-motion';
 import { apiPost } from '../lib/api';
 import { clearAccessToken, isAuthed } from '../lib/auth';
 
 const Navbar = () => {
     const [isOpen, setIsOpen] = useState(false);
     const [scrolled, setScrolled] = useState(false);
-    const location = useLocation();
-    const navigate = useNavigate();
-    const [authed, setAuthed] = useState(isAuthed());
+    const pathname = usePathname();
+    const router = useRouter();
+    const [authed, setAuthed] = useState(false);
 
     useEffect(() => {
         const handleScroll = () => {
@@ -23,17 +26,17 @@ const Navbar = () => {
     useEffect(() => {
         setIsOpen(false);
         setAuthed(isAuthed());
-    }, [location]);
+    }, [pathname]);
 
     const handleLogout = async () => {
         try {
             await apiPost('/auth/logout');
-        } catch (err) {
-            // Ignore logout failures, continue to clear local state.
+        } catch (error) {
+            console.warn('Logout request failed; clearing the local session.', error);
         } finally {
             clearAccessToken();
             setAuthed(false);
-            navigate('/adminlogin');
+            router.replace('/adminlogin');
         }
     };
 
@@ -78,38 +81,39 @@ const Navbar = () => {
         <>
             <nav style={navStyles} className="navbar">
                 <div style={containerStyle} className="navbar-container">
-                    <NavLink to="/" style={logoStyle} className="navbar-logo">
+                    <Link href="/" style={logoStyle} className="navbar-logo">
                         anything<span style={{ fontWeight: 300 }}>ventures</span>
-                    </NavLink>
+                    </Link>
 
                     {/* Desktop Menu */}
                     <ul style={{ display: 'flex', gap: '2rem', alignItems: 'center' }} className="desktop-menu">
                         {navLinks.map((link) => (
                             <li key={link.name}>
-                                <NavLink
-                                    to={link.path}
-                                    style={({ isActive }) => ({
-                                        color: isActive ? '#111' : '#666',
+                                <Link
+                                    href={link.path}
+                                    aria-current={pathname === link.path ? 'page' : undefined}
+                                    style={{
+                                        color: pathname === link.path ? '#111' : '#666',
                                         fontWeight: 500,
                                         fontSize: '0.95rem',
                                         transition: 'color 0.2s'
-                                    })}
+                                    }}
                                 >
                                     {link.name}
-                                </NavLink>
+                                </Link>
                             </li>
                         ))}
                         {authed ? (
                             <>
-                                <NavLink to="/admin" className="navbar-admin-link">
+                                <Link href="/admin" className="navbar-admin-link">
                                     Dashboard
-                                </NavLink>
+                                </Link>
                                 <button type="button" className="navbar-logout-button" onClick={handleLogout}>
                                     Logout
                                 </button>
                             </>
                         ) : (
-                            <NavLink to="/book-demo" style={{ textDecoration: 'none' }}>
+                            <Link href="/book-demo" style={{ textDecoration: 'none' }}>
                                 <button style={{
                                     background: '#111',
                                     color: '#fff',
@@ -125,14 +129,14 @@ const Navbar = () => {
                                 >
                                     Get Started
                                 </button>
-                            </NavLink>
+                            </Link>
                         )}
                     </ul>
 
                     {/* Mobile Toggle */}
-                    <div className="mobile-toggle" onClick={() => setIsOpen(!isOpen)} style={{ cursor: 'pointer', color: '#111' }}>
+                    <button className="mobile-toggle" type="button" aria-label="Toggle menu" aria-expanded={isOpen} onClick={() => setIsOpen(!isOpen)} style={{ cursor: 'pointer', color: '#111' }}>
                         {isOpen ? <X size={24} /> : <Menu size={24} />}
-                    </div>
+                    </button>
                 </div>
             </nav>
 
@@ -149,7 +153,7 @@ const Navbar = () => {
             {/* Mobile Menu Overlay */}
             <AnimatePresence>
                 {isOpen && (
-                    <motion.div
+                    <Motion.div
                         initial={{ opacity: 0, y: -20 }}
                         animate={{ opacity: 1, y: 0 }}
                         exit={{ opacity: 0, y: -20 }}
@@ -170,24 +174,25 @@ const Navbar = () => {
                         <ul style={{ display: 'flex', flexDirection: 'column', gap: '2rem' }}>
                             {navLinks.map((link) => (
                                 <li key={link.name}>
-                                    <NavLink
-                                        to={link.path}
+                                    <Link
+                                        href={link.path}
                                         onClick={() => setIsOpen(false)}
-                                        style={({ isActive }) => ({
+                                        aria-current={pathname === link.path ? 'page' : undefined}
+                                        style={{
                                             fontSize: '1.5rem',
                                             fontWeight: 600,
-                                            color: isActive ? '#111' : '#888',
+                                            color: pathname === link.path ? '#111' : '#888',
                                             display: 'block'
-                                        })}
+                                        }}
                                     >
                                         {link.name}
-                                    </NavLink>
+                                    </Link>
                                 </li>
                             ))}
                             {authed && (
                                 <li>
-                                    <NavLink
-                                        to="/admin"
+                                    <Link
+                                        href="/admin"
                                         onClick={() => setIsOpen(false)}
                                         style={{
                                             fontSize: '1.5rem',
@@ -197,7 +202,7 @@ const Navbar = () => {
                                         }}
                                     >
                                         Dashboard
-                                    </NavLink>
+                                    </Link>
                                 </li>
                             )}
                             <div style={{ paddingTop: '2rem', borderTop: '1px solid #f0f0f0', width: '100%' }}>
@@ -225,7 +230,7 @@ const Navbar = () => {
                                         Logout
                                     </button>
                                 ) : (
-                                    <NavLink to="/book-demo" onClick={() => setIsOpen(false)} style={{ textDecoration: 'none' }}>
+                                    <Link href="/book-demo" onClick={() => setIsOpen(false)} style={{ textDecoration: 'none' }}>
                                         <button style={{
                                             width: '100%',
                                             background: '#111',
@@ -241,11 +246,11 @@ const Navbar = () => {
                                         }}>
                                             Get Started <ArrowRight size={20} />
                                         </button>
-                                    </NavLink>
+                                    </Link>
                                 )}
                             </div>
                         </ul>
-                    </motion.div>
+                    </Motion.div>
                 )}
             </AnimatePresence>
         </>

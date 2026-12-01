@@ -1,33 +1,35 @@
+'use client';
+
 import React, { useEffect, useRef } from 'react';
-import { useLocation } from 'react-router-dom';
+import { usePathname } from 'next/navigation';
 import { apiPost } from '../lib/api';
 
 function RouteAnalytics() {
-    const location = useLocation();
+    const pathname = usePathname();
     const lastTracked = useRef('');
 
     useEffect(() => {
-        const pathname = location.pathname || '/';
+        const currentPath = pathname || '/';
 
         if (
-            pathname === '/adminlogin' ||
-            pathname.startsWith('/admin') ||
-            pathname.startsWith('/addblog')
+            currentPath === '/adminlogin' ||
+            currentPath.startsWith('/admin') ||
+            currentPath.startsWith('/addblog')
         ) {
             return;
         }
 
-        const kind = pathname.startsWith('/blogs/') ? 'blog' : 'page';
-        const key = `${kind}:${pathname}`;
+        const kind = currentPath.startsWith('/blogs/') ? 'blog' : 'page';
+        const key = `${kind}:${currentPath}`;
 
-        if (lastTracked.current === key || sessionStorage.getItem(key)) {
+        if (lastTracked.current === key || window.sessionStorage.getItem(key)) {
             return;
         }
 
         lastTracked.current = key;
-        sessionStorage.setItem(key, '1');
-        apiPost('/analytics/pageview', { path: pathname, kind }).catch(() => {});
-    }, [location.pathname]);
+        window.sessionStorage.setItem(key, '1');
+        apiPost('/analytics/pageview', { path: currentPath, kind }).catch(() => {});
+    }, [pathname]);
 
     return null;
 }

@@ -1,7 +1,8 @@
+'use client';
+
 import React, { useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion as Motion, AnimatePresence } from 'framer-motion';
 import { ExternalLink, Eye, Loader } from 'lucide-react';
-import { title } from 'framer-motion/client';
 
 const TemplateShowcase = () => {
     const [filter, setFilter] = useState('All');
@@ -109,7 +110,7 @@ const TemplateCard = ({ template }) => {
     const [isLoading, setIsLoading] = useState(true);
 
     return (
-        <motion.div
+        <Motion.div
             layout
             initial={{ opacity: 0, scale: 0.9 }}
             animate={{ opacity: 1, scale: 1 }}
@@ -182,6 +183,7 @@ const TemplateCard = ({ template }) => {
                     src={template.url}
                     title={template.title}
                     onLoad={() => setIsLoading(false)}
+                    loading="lazy"
                     style={{
                         border: 'none',
                         // Scale content to look better in preview
@@ -196,7 +198,7 @@ const TemplateCard = ({ template }) => {
                 />
 
                 {/* Overlay on hover */}
-                <motion.div
+                <Motion.div
                     initial={{ opacity: 0 }}
                     whileHover={{ opacity: 1 }}
                     style={{
@@ -229,7 +231,7 @@ const TemplateCard = ({ template }) => {
                             <Eye size={18} /> View Live Demo
                         </button>
                     </a>
-                </motion.div>
+                </Motion.div>
             </div>
 
             {/* Footer info */}
@@ -257,7 +259,7 @@ const TemplateCard = ({ template }) => {
                 @keyframes spin { 100% { transform: rotate(360deg); } }
                 .spin { animation: spin 1s linear infinite; }
             `}</style>
-        </motion.div>
+        </Motion.div>
     );
 };
 

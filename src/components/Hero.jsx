@@ -1,7 +1,9 @@
+'use client';
+
 import React from 'react';
-import { motion } from 'framer-motion';
+import { motion as Motion } from 'framer-motion';
 import { ArrowRight, Play } from 'lucide-react';
-import { Link } from 'react-router-dom';
+import Link from 'next/link';
 
 const Hero = () => {
     return (
@@ -22,8 +24,8 @@ const Hero = () => {
             </div>
 
             <div className="container hero-container" style={{ position: 'relative', zIndex: 1, textAlign: 'center' }}>
-                <motion.div
-                    initial={{ opacity: 0, y: 30 }}
+                <Motion.div
+                    initial={false}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ duration: 0.8 }}
                     style={{ maxWidth: '900px', margin: '0 auto' }}
@@ -72,8 +74,8 @@ const Hero = () => {
                     </p>
 
                     <div className="hero-actions" style={{ display: 'flex', flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: '1rem', flexWrap: 'wrap' }}>
-                        <Link to="/book-demo" style={{ textDecoration: 'none' }}>
-                            <motion.button
+                        <Link href="/book-demo" style={{ textDecoration: 'none' }}>
+                            <Motion.button
                                 whileHover={{ scale: 1.05 }}
                                 whileTap={{ scale: 0.95 }}
                                 style={{
@@ -92,11 +94,11 @@ const Hero = () => {
                                 }}
                             >
                                 Get Started <ArrowRight size={20} />
-                            </motion.button>
+                            </Motion.button>
                         </Link>
 
-                        <Link to="/templates" style={{ textDecoration: 'none' }}>
-                            <motion.button
+                        <Link href="/templates" style={{ textDecoration: 'none' }}>
+                            <Motion.button
                                 whileHover={{ scale: 1.05 }}
                                 whileTap={{ scale: 0.95 }}
                                 style={{
@@ -114,7 +116,7 @@ const Hero = () => {
                                 }}
                             >
                                 <Play size={18} fill="currentColor" color="#111" /> View Templates
-                            </motion.button>
+                            </Motion.button>
                         </Link>
                     </div>
 
@@ -130,7 +132,7 @@ const Hero = () => {
                             <span style={{ fontWeight: 600, color: '#444' }}>Finance</span>
                         </div>
                     </div>
-                </motion.div>
+                </Motion.div>
             </div>
 
             <style>{`

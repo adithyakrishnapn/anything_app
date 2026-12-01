@@ -1,12 +1,12 @@
+'use client';
+
 import React, { useState } from 'react';
-import { useLocation, useNavigate } from 'react-router-dom';
-import { Helmet } from 'react-helmet-async';
+import { useRouter } from 'next/navigation';
 import { apiPost } from '../lib/api';
 import { setAccessToken } from '../lib/auth';
 
-function AdminLogin() {
-    const navigate = useNavigate();
-    const location = useLocation();
+function AdminLogin({ returnTo }) {
+    const router = useRouter();
     const [formState, setFormState] = useState({
         email: '',
         password: ''
@@ -37,8 +37,12 @@ function AdminLogin() {
             }
 
             setAccessToken(data.accessToken);
-            const next = location.state?.from || '/admin';
-            navigate(next, { replace: true });
+            const requestedPath = typeof returnTo === 'string' ? returnTo : null;
+            const next =
+                requestedPath?.startsWith('/') && !requestedPath.startsWith('//')
+                    ? requestedPath
+                    : '/admin';
+            router.replace(next);
         } catch (err) {
             setError(err?.message || 'Unable to sign in. Please try again.');
         } finally {
@@ -48,11 +52,6 @@ function AdminLogin() {
 
     return (
         <section className="admin-login section-padding">
-            <Helmet>
-                <meta name="robots" content="noindex,nofollow" />
-                <meta name="googlebot" content="noindex,nofollow" />
-                <title>Admin Login | Anything Ventures</title>
-            </Helmet>
             <div className="admin-login-shell">
                 <div className="admin-login-card">
                     <div className="admin-login-header">

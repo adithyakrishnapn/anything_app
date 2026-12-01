@@ -1,22 +1,37 @@
+'use client';
+
 import React, { useEffect, useState } from 'react';
-import { Helmet } from 'react-helmet-async';
-import { Link, useLocation } from 'react-router-dom';
+import Link from 'next/link';
 import { apiDelete, apiGet } from '../lib/api';
 import { isAuthed } from '../lib/auth';
 import { siteUrl } from '../helper/SiteHelper';
 
 const PAGE_LIMIT = 50;
 
-function Blogs() {
-    const location = useLocation();
-    const [posts, setPosts] = useState([]);
-    const [loading, setLoading] = useState(true);
-    const [error, setError] = useState('');
+function Blogs({ initialPosts, initialTotal, initialLimit, initialError = '' }) {
+    const [posts, setPosts] = useState(initialPosts);
+    const [loading, setLoading] = useState(false);
+    const [error, setError] = useState(initialError);
     const [page, setPage] = useState(1);
-    const [total, setTotal] = useState(0);
-    const [limit, setLimit] = useState(PAGE_LIMIT);
+    const [total, setTotal] = useState(initialTotal);
+    const [limit, setLimit] = useState(initialLimit || PAGE_LIMIT);
+    const [canAddPost, setCanAddPost] = useState(false);
 
     useEffect(() => {
+        setCanAddPost(isAuthed());
+    }, []);
+
+    useEffect(() => {
+        if (page === 1) {
+            setPosts(initialPosts);
+            setTotal(initialTotal);
+            setLimit(initialLimit || PAGE_LIMIT);
+            setError(initialError);
+            setLoading(false);
+            return undefined;
+        }
+
+        let cancelled = false;
         const loadBlogs = async () => {
             setLoading(true);
             setError('');
@@ -29,18 +44,23 @@ function Blogs() {
                       ? data
                       : [];
 
-                setPosts(items);
-                setTotal(Number(data?.total || items.length));
-                setLimit(Number(data?.limit || PAGE_LIMIT));
+                if (!cancelled) {
+                    setPosts(items.filter((post) => post.status === 'published' && post.slug));
+                    setTotal(Number(data?.total || items.length));
+                    setLimit(Number(data?.limit || PAGE_LIMIT));
+                }
             } catch (err) {
-                setError(err?.message || 'Unable to load blog posts.');
+                if (!cancelled) setError(err?.message || 'Unable to load blog posts.');
             } finally {
-                setLoading(false);
+                if (!cancelled) setLoading(false);
             }
         };
 
         loadBlogs();
-    }, [location.pathname, page]);
+        return () => {
+            cancelled = true;
+        };
+    }, [initialError, initialLimit, initialPosts, initialTotal, page]);
 
     const structuredData = {
         '@context': 'https://schema.org',
@@ -48,14 +68,8 @@ function Blogs() {
         name: 'Anything Ventures Blog',
         description:
             'Insights on web design, conversion strategy, and launch-ready builds from Anything Ventures.',
-        url: `${siteUrl}${location.pathname}`
+        url: `${siteUrl}/blogs`
     };
-
-    const [canAddPost, setCanAddPost] = useState(isAuthed());
-
-    useEffect(() => {
-        setCanAddPost(isAuthed());
-    }, [location.pathname]);
 
     const totalPages = Math.max(1, Math.ceil(total / Math.max(limit, 1)));
     const canGoPrevious = page > 1;
@@ -85,15 +99,10 @@ function Blogs() {
 
     return (
         <main className="blogs-page">
-            <Helmet>
-                <title>Blogs | Anything Ventures</title>
-                <meta
-                    name="description"
-                    content="Browse insights on web design, conversion strategy, and launch-ready builds from Anything Ventures."
-                />
-                <link rel="canonical" href={`${siteUrl}${location.pathname}`} />
-                <script type="application/ld+json">{JSON.stringify(structuredData)}</script>
-            </Helmet>
+            <script
+                type="application/ld+json"
+                dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
+            />
             <section className="blogs-hero">
                 <div className="blogs-hero-content">
                     <p className="blogs-kicker">Anything Ventures Journal</p>
@@ -103,10 +112,10 @@ function Blogs() {
                         to ship high-performing websites.
                     </p>
                     <div className="blogs-hero-actions">
-                        <Link className="blogs-primary" to="/book-demo">
+                        <Link className="blogs-primary" href="/book-demo">
                             Book a demo
                         </Link>
-                        <Link className="blogs-secondary" to="/services">
+                        <Link className="blogs-secondary" href="/services">
                             Explore services
                         </Link>
                     </div>
@@ -133,7 +142,7 @@ function Blogs() {
                         <h2 className="blogs-grid-title">Fresh ideas from the team</h2>
                     </div>
                     {canAddPost && (
-                        <Link className="blogs-secondary" to="/addblog">
+                        <Link className="blogs-secondary" href="/addblog">
                             Add a post
                         </Link>
                     )}
@@ -151,7 +160,7 @@ function Blogs() {
                                 {posts.map((post) => (
                                     <article className="blogs-card" key={post.id || post._id || post.slug}>
                                         {(post.slug && (
-                                            <Link className="blogs-card-link" to={`/blogs/${post.slug}`}>
+                                            <Link className="blogs-card-link" href={`/blogs/${post.slug}`}>
                                                 <header>
                                                     <p className="blogs-card-category">
                                                         {post.category || post.status || 'Insights'}
@@ -191,8 +200,7 @@ function Blogs() {
                                             <div className="blogs-admin-actions">
                                                 <Link
                                                     className="blogs-admin-button is-edit"
-                                                    to={`/addblog/${post._id || post.id}`}
-                                                    state={{ post }}
+                                                    href={`/addblog/${post._id || post.id}`}
                                                 >
                                                     Edit
                                                 </Link>

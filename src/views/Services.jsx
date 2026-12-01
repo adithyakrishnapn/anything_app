@@ -1,10 +1,10 @@
+'use client';
+
 import React from 'react';
-import { Helmet } from 'react-helmet-async';
-import { motion } from 'framer-motion';
+import { motion as Motion } from 'framer-motion';
 import { Monitor, Smartphone, Code, Megaphone, CheckCircle2, ArrowRight } from 'lucide-react';
 import CTA from '../components/CTA';
 import Clients from '../components/Clients';
-import { siteUrl } from '../helper/SiteHelper';
 
 
 
@@ -57,38 +57,12 @@ const Services = () => {
     ];
 
     return (
-        <motion.main
+        <Motion.main
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.5 }}
         >
-            <Helmet>
-                <title>Services | Web Design, Apps, SEO & Software | anythingventures</title>
-                <meta
-                    name="description"
-                    content="Explore anythingventures services: website design, app development, custom software, and SEO-driven digital marketing."
-                />
-                <meta
-                    name="keywords"
-                    content="web design services, website development, app development, custom software, SEO marketing, digital agency, React development, ecommerce development"
-                />
-                <link rel="canonical" href={`${siteUrl}/services`} />
-                <meta property="og:title" content="Services | anythingventures" />
-                <meta
-                    property="og:description"
-                    content="Websites, apps, custom software, and SEO marketing tailored to your business goals."
-                />
-                <meta property="og:url" content={`${siteUrl}/services`} />
-                <meta property="og:type" content="website" />
-                <meta property="og:site_name" content="anythingventures" />
-                <meta name="twitter:card" content="summary_large_image" />
-                <meta name="twitter:title" content="Services | anythingventures" />
-                <meta
-                    name="twitter:description"
-                    content="Websites, apps, custom software, and SEO marketing tailored to your business goals."
-                />
-            </Helmet>
             {/* Header */}
             <section className="section-padding services-hero">
                 <div className="container" style={{ textAlign: 'center' }}>
@@ -106,7 +80,7 @@ const Services = () => {
                 <div className="container">
                     <div className="services-grid">
                         {services.map((service, index) => (
-                            <motion.div
+                            <Motion.div
                                 key={index}
                                 initial={{ opacity: 0, y: 20 }}
                                 whileInView={{ opacity: 1, y: 0 }}
@@ -129,7 +103,7 @@ const Services = () => {
                                         </li>
                                     ))}
                                 </ul>
-                            </motion.div>
+                            </Motion.div>
                         ))}
                     </div>
                 </div>
@@ -172,7 +146,7 @@ const Services = () => {
             <Clients />
 
             <CTA />
-        </motion.main>
+        </Motion.main>
     );
 };
 

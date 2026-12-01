@@ -1,13 +1,14 @@
+'use client';
+
 import React, { useEffect, useMemo, useState } from 'react';
-import { Helmet } from 'react-helmet-async';
-import { useLocation, useNavigate, useParams } from 'react-router-dom';
+import { usePathname, useParams, useRouter } from 'next/navigation';
 import ReactMarkdown from 'react-markdown';
 import { apiDelete, apiGet, apiPost, apiPut } from '../lib/api';
 import { getAccessToken } from '../lib/auth';
 
 function AddBlog() {
-    const navigate = useNavigate();
-    const location = useLocation();
+    const router = useRouter();
+    const pathname = usePathname();
     const { blogId } = useParams();
     const [formState, setFormState] = useState({
         title: '',
@@ -29,40 +30,22 @@ function AddBlog() {
     useEffect(() => {
         const checkAuth = async () => {
             if (!getAccessToken()) {
-                navigate('/adminlogin', { state: { from: location.pathname }, replace: true });
+                router.replace(`/adminlogin?from=${encodeURIComponent(pathname)}`);
                 return;
             }
 
             try {
                 await apiGet('/auth/me');
-            } catch (err) {
-                navigate('/adminlogin', { state: { from: location.pathname }, replace: true });
+            } catch {
+                router.replace(`/adminlogin?from=${encodeURIComponent(pathname)}`);
             }
         };
 
         checkAuth();
-    }, [location.pathname, navigate]);
+    }, [pathname, router]);
 
     useEffect(() => {
         const loadExisting = async () => {
-            const existingPost = location.state?.post;
-            if (existingPost) {
-                setPostId(existingPost._id || existingPost.id || null);
-                setFormState({
-                    title: existingPost.title || '',
-                    slug: existingPost.slug || '',
-                    excerpt: existingPost.excerpt || '',
-                    content: existingPost.content || '',
-                    tags: Array.isArray(existingPost.tags) ? existingPost.tags.join(', ') : '',
-                    coverImage: existingPost.coverImage || '',
-                    status: existingPost.status || 'draft',
-                    seoTitle: existingPost.seoTitle || '',
-                    seoDescription: existingPost.seoDescription || ''
-                });
-                setSlugLocked(true);
-                return;
-            }
-
             if (!blogId) return;
 
             try {
@@ -87,7 +70,7 @@ function AddBlog() {
         };
 
         loadExisting();
-    }, [blogId, location.state]);
+    }, [blogId]);
 
     const computedSlug = useMemo(() => {
         if (slugLocked || !formState.title) return formState.slug;
@@ -199,11 +182,6 @@ function AddBlog() {
 
     return (
         <main className="add-blog section-padding">
-            <Helmet>
-                <title>Blog Editor | Anything Ventures</title>
-                <meta name="robots" content="noindex,nofollow" />
-                <meta name="googlebot" content="noindex,nofollow" />
-            </Helmet>
             <div className="add-blog-shell">
                 <div className="add-blog-header">
                     <p className="add-blog-kicker">Admin Draft</p>

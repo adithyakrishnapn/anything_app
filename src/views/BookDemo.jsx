@@ -1,10 +1,10 @@
+'use client';
+
 import React, { useState } from 'react';
-import { Helmet } from 'react-helmet-async';
-import { motion } from 'framer-motion';
+import { motion as Motion } from 'framer-motion';
 import { Calendar, Mail, User, Briefcase, MessageSquare, Send } from 'lucide-react';
 import { sendEmail } from '../components/EmailJs';
 import Clients from '../components/Clients';
-import { siteUrl } from '../helper/SiteHelper';
 import { apiPost } from '../lib/api';
 
 const BookDemo = () => {
@@ -83,7 +83,7 @@ const BookDemo = () => {
     };
 
     return (
-        <motion.main
+        <Motion.main
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
@@ -95,32 +95,6 @@ const BookDemo = () => {
                 flexDirection: 'column'
             }}
         >
-            <Helmet>
-                <title>Book a Free Demo | anythingventures</title>
-                <meta
-                    name="description"
-                    content="Schedule a free 30-minute consultation with anythingventures. Get a custom website strategy and demo tailored to your business."
-                />
-                <meta
-                    name="keywords"
-                    content="book demo, free consultation, website strategy, web design call, project inquiry, digital agency consultation"
-                />
-                <link rel="canonical" href={`${siteUrl}/book-demo`} />
-                <meta property="og:title" content="Book a Free Demo | anythingventures" />
-                <meta
-                    property="og:description"
-                    content="Schedule a free consultation and receive a tailored website strategy for your business."
-                />
-                <meta property="og:url" content={`${siteUrl}/book-demo`} />
-                <meta property="og:type" content="website" />
-                <meta property="og:site_name" content="anythingventures" />
-                <meta name="twitter:card" content="summary_large_image" />
-                <meta name="twitter:title" content="Book a Free Demo | anythingventures" />
-                <meta
-                    name="twitter:description"
-                    content="Schedule a free consultation and receive a tailored website strategy for your business."
-                />
-            </Helmet>
             <section className="section-padding" style={{ flex: 1, display: 'flex', alignItems: 'center' }}>
                 <div className="container">
                     <div style={{
@@ -265,7 +239,7 @@ const BookDemo = () => {
                                         {errors.message && <div style={{ color: '#DC2626', fontSize: '0.85rem', marginTop: '6px' }}>{errors.message}</div>}
                                     </div>
 
-                                    <motion.button
+                                    <Motion.button
                                         whileHover={{ scale: 1.02 }}
                                         whileTap={{ scale: 0.98 }}
                                         type="submit"
@@ -286,10 +260,10 @@ const BookDemo = () => {
                                         }}
                                     >
                                         {sending ? 'Sending...' : 'Send Request'} <Send size={18} />
-                                    </motion.button>
+                                    </Motion.button>
                                 </form>
                             ) : (
-                                <motion.div
+                                <Motion.div
                                     initial={{ opacity: 0, scale: 0.9 }}
                                     animate={{ opacity: 1, scale: 1 }}
                                     style={{ textAlign: 'center', padding: '2rem 0' }}
@@ -311,7 +285,7 @@ const BookDemo = () => {
                                     <p style={{ color: '#666', lineHeight: 1.6 }}>
                                         Thanks, {formState.name}. We've received your request and will be in touch shortly to schedule your demo.
                                     </p>
-                                </motion.div>
+                                </Motion.div>
                             )}
                         </div>
                     </div>
@@ -319,7 +293,7 @@ const BookDemo = () => {
             </section>
 
             <Clients />
-        </motion.main>
+        </Motion.main>
     );
 };
 

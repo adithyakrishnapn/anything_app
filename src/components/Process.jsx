@@ -1,5 +1,7 @@
+'use client';
+
 import React from 'react';
-import { motion } from 'framer-motion';
+import { motion as Motion } from 'framer-motion';
 
 const Process = () => {
     const steps = [
@@ -38,7 +40,7 @@ const Process = () => {
                         zIndex: 1
                     }}>
                         {steps.map((step, index) => (
-                            <motion.div
+                            <Motion.div
                                 key={index}
                                 initial={{ opacity: 0, y: 20 }}
                                 whileInView={{ opacity: 1, y: 0 }}
@@ -65,7 +67,7 @@ const Process = () => {
                                 </div>
                                 <h3 style={{ fontSize: '1.2rem', marginBottom: '0.8rem' }}>{step.title}</h3>
                                 <p style={{ color: '#666', fontSize: '0.9rem', lineHeight: 1.5 }}>{step.desc}</p>
-                            </motion.div>
+                            </Motion.div>
                         ))}
                     </div>
                 </div>

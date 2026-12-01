@@ -1,5 +1,7 @@
+'use client';
+
 import React from 'react';
-import { motion } from 'framer-motion';
+import { motion as Motion } from 'framer-motion';
 
 const Clients = () => {
     const clients = [
@@ -10,7 +12,7 @@ const Clients = () => {
     return (
         <section className="section-padding clients-section">
             <div className="container">
-                <motion.div
+                <Motion.div
                     className="clients-header"
                     initial={{ opacity: 0, y: 20 }}
                     whileInView={{ opacity: 1, y: 0 }}
@@ -24,12 +26,12 @@ const Clients = () => {
                     <p className="clients-desc">
                         Lean builds, measurable outcomes, and a calm process from kickoff to launch.
                     </p>
-                </motion.div>
+                </Motion.div>
 
                 <div className="clients-shell">
                     <div className="clients-grid">
                         {clients.map((client, index) => (
-                            <motion.div
+                            <Motion.div
                                 key={client.name}
                                 className="clients-card"
                                 initial={{ opacity: 0, y: 16 }}
@@ -40,7 +42,7 @@ const Clients = () => {
                                 <div className="clients-name">{client.name}</div>
                                 <div className="clients-meta">{client.sector}</div>
                                 <div className="clients-result">{client.result}</div>
-                            </motion.div>
+                            </Motion.div>
                         ))}
                     </div>
 
