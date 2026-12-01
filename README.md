@@ -41,6 +41,8 @@ npm start
 
 Configure the API and EmailJS environment variables in the hosting provider before building. Use a host that supports the Next.js server runtime; this app is not a static export because blog routes and the sitemap are generated dynamically. The existing Netlify configuration uses the Next.js runtime integration.
 
+For Vercel, the project framework is declared as Next.js in `vercel.json`. Set the Vercel project Root Directory to the directory containing this `package.json`, and clear any custom Output Directory override in Project Settings so Vercel can use the Next.js server output. Do not set the output directory to `dist`; that is the old Vite build folder.
+
 ## Routes and SEO
 
 | Route | Rendering | Purpose |
