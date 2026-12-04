@@ -3,7 +3,6 @@
 import React, { useState } from 'react';
 import { motion as Motion } from 'framer-motion';
 import { Calendar, Mail, User, Briefcase, MessageSquare, Send } from 'lucide-react';
-import { sendEmail } from '../components/EmailJs';
 import Clients from '../components/Clients';
 import { apiPost } from '../lib/api';
 
@@ -15,6 +14,7 @@ const BookDemo = () => {
         message: ''
     });
     const [submitted, setSubmitted] = useState(false);
+    const [notificationFailed, setNotificationFailed] = useState(false);
     const [errors, setErrors] = useState({});
     const [sending, setSending] = useState(false);
     const [serverError, setServerError] = useState('');
@@ -49,27 +49,9 @@ const BookDemo = () => {
                 status: 'new'
             };
 
-            const [leadResult, emailResult] = await Promise.allSettled([
-                apiPost('/leads', leadPayload),
-                sendEmail({
-                    from_name: formState.name,
-                    email: formState.email,
-                    message: formState.message,
-                    industry: formState.industry,
-                    subject: `New consultation request from ${formState.name}`,
-                    lead_name: formState.name
-                })
-            ]);
-
-            if (leadResult.status === 'rejected' && emailResult.status === 'rejected') {
-                throw new Error('Failed to send request. Please try again later.');
-            }
-
+            const leadResult = await apiPost('/leads', leadPayload);
             setSubmitted(true);
-
-            if (leadResult.status === 'rejected') {
-                setServerError('Your message was sent, but the lead record could not be saved right now.');
-            }
+            setNotificationFailed(leadResult?.notification === 'failed');
         } catch (err) {
             console.error('Send failed', err);
             setServerError('Failed to send request. Please try again later.');
@@ -285,6 +267,11 @@ const BookDemo = () => {
                                     <p style={{ color: '#666', lineHeight: 1.6 }}>
                                         Thanks, {formState.name}. We've received your request and will be in touch shortly to schedule your demo.
                                     </p>
+                                    {notificationFailed && (
+                                        <p role="status" style={{ color: '#B45309', lineHeight: 1.6 }}>
+                                            Your request was saved, but the team email notification could not be sent.
+                                        </p>
+                                    )}
                                 </Motion.div>
                             )}
                         </div>

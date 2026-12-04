@@ -18,7 +18,7 @@ export default function ContactForm() {
         const payload = Object.fromEntries(formData.entries());
 
         try {
-            await apiPost('/leads', {
+            const result = await apiPost('/leads', {
                 name: payload.name,
                 email: payload.email,
                 company: payload.company,
@@ -27,7 +27,11 @@ export default function ContactForm() {
                 source: 'contact',
                 website: payload.website
             });
-            router.push('/thank-you');
+            router.push(
+                result?.notification === 'failed'
+                    ? '/thank-you?notification=email-failed'
+                    : '/thank-you'
+            );
         } catch (submitError) {
             setError(
                 submitError instanceof Error

@@ -22,7 +22,7 @@ import {
     CircleCheck,
 } from 'lucide-react';
 import { apiDelete, apiGet, apiPost, apiPut } from '../lib/api';
-import { sendEmail } from '../components/EmailJs';
+
 
 const blankLead = {
     name: '',
@@ -222,16 +222,6 @@ function AdminDashboard() {
         setNotice('');
 
         try {
-            await sendEmail({
-                from_name: 'Anything Ventures Team',
-                email: selectedLead.email,
-                subject: emailDraft.subject,
-                message: emailDraft.body,
-                industry: selectedLead.industry,
-                lead_name: selectedLead.name,
-                lead_company: selectedLead.company
-            });
-
             await apiPost(`/admin/leads/${selectedLead._id || selectedLead.id}/followup`, {
                 subject: emailDraft.subject,
                 message: emailDraft.body

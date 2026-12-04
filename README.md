@@ -21,6 +21,7 @@ The local website runs at `http://localhost:3000`. Google Analytics and Search C
 
 - Public routes include `/`, `/services` and its six service detail pages, `/about`, `/contact`, `/blog`, `/case-studies`, `/privacy-policy`, and `/terms`.
 - The private content workspace is `/admin/content`; `/adminlogin` is the login page. These routes use `noindex` metadata and are excluded from the sitemap. The robots policy also disallows `/admin`, `/adminlogin`, `/addblog`, and `/api`.
+- The contact form sends the lead to the backend, which saves it and sends the EmailJS notification. Configure EmailJS only in the backend environment; the lead remains saved if the notification fails, and the thank-you page shows a warning.
 - Admin/editor accounts are provisioned through the backend, not public registration. Use its one-time `create-admin` command for the first admin.
 - Seed content is deliberately unpublished and marked as draft. Replace `[ADD REAL DATA]` in the case-study template and legal details before publishing.
 - MongoDB models are the schema source; the backend seed script adds the starter categories, three draft posts, and a draft case-study template.
