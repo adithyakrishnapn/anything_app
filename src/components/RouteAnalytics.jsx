@@ -19,7 +19,7 @@ function RouteAnalytics() {
             return;
         }
 
-        const kind = currentPath.startsWith('/blogs/') ? 'blog' : 'page';
+        const kind = currentPath.startsWith('/blog/') ? 'blog' : 'page';
         const key = `${kind}:${currentPath}`;
 
         if (lastTracked.current === key || window.sessionStorage.getItem(key)) {
@@ -28,7 +28,9 @@ function RouteAnalytics() {
 
         lastTracked.current = key;
         window.sessionStorage.setItem(key, '1');
-        apiPost('/analytics/pageview', { path: currentPath, kind }).catch(() => {});
+        apiPost('/analytics/pageview', { path: currentPath, kind }).catch((error) => {
+            console.warn('Page view could not be recorded.', error);
+        });
     }, [pathname]);
 
     return null;

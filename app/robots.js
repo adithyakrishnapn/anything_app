@@ -1,12 +1,12 @@
-const siteUrl = 'https://www.anythingventures.in';
+import { SITE_URL } from '../src/lib/seo';
 
 export default function robots() {
     return {
         rules: {
             userAgent: '*',
             allow: '/',
-            disallow: ['/admin', '/admin/', '/adminlogin', '/addblog', '/addblog/']
+            disallow: ['/admin', '/adminlogin', '/addblog', '/api']
         },
-        sitemap: `${siteUrl}/sitemap.xml`
+        sitemap: `${SITE_URL}/sitemap.xml`
     };
 }

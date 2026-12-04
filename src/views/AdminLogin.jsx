@@ -3,7 +3,6 @@
 import React, { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { apiPost } from '../lib/api';
-import { setAccessToken } from '../lib/auth';
 
 function AdminLogin({ returnTo }) {
     const router = useRouter();
@@ -32,11 +31,10 @@ function AdminLogin({ returnTo }) {
                 password: formState.password
             });
 
-            if (!data?.accessToken) {
+            if (!['admin', 'editor'].includes(data?.user?.role)) {
                 throw new Error('Invalid response from server.');
             }
 
-            setAccessToken(data.accessToken);
             const requestedPath = typeof returnTo === 'string' ? returnTo : null;
             const next =
                 requestedPath?.startsWith('/') && !requestedPath.startsWith('//')
@@ -111,21 +109,10 @@ function AdminLogin({ returnTo }) {
                         <p className="admin-login-panel-label">AnythingApp Admin</p>
                         <h2 className="admin-login-panel-title">Keep projects moving.</h2>
                         <p className="admin-login-panel-text">
-                            Review new leads, update templates, and monitor requests from one secure place.
+                            Review new leads, manage content, and monitor requests from one secure place.
                         </p>
                         <div className="admin-login-panel-metrics">
-                            <div>
-                                <span className="admin-login-metric-value">24/7</span>
-                                <span className="admin-login-metric-label">Monitoring</span>
-                            </div>
-                            <div>
-                                <span className="admin-login-metric-value">50+</span>
-                                <span className="admin-login-metric-label">Templates</span>
-                            </div>
-                            <div>
-                                <span className="admin-login-metric-value">1 hr</span>
-                                <span className="admin-login-metric-label">Avg response</span>
-                            </div>
+                            <p>Access depends on the role assigned by an administrator.</p>
                         </div>
                     </div>
                 </div>

@@ -3,7 +3,7 @@ import Link from 'next/link';
 
 function NotFound() {
     return (
-        <section className="not-found section-padding">
+        <main className="not-found section-padding">
             <div className="not-found-shell">
                 <div className="not-found-card">
                     <p className="not-found-kicker">404 Error</p>
@@ -20,18 +20,8 @@ function NotFound() {
                         </Link>
                     </div>
                     <div className="not-found-meta">
-                        <div>
-                            <span className="not-found-meta-value">120+</span>
-                            <span className="not-found-meta-label">Projects shipped</span>
-                        </div>
-                        <div>
-                            <span className="not-found-meta-value">48 hrs</span>
-                            <span className="not-found-meta-label">Avg turnaround</span>
-                        </div>
-                        <div>
-                            <span className="not-found-meta-value">5.0</span>
-                            <span className="not-found-meta-label">Client rating</span>
-                        </div>
+                        <Link href="/case-studies">Browse verified project details</Link>
+                        <Link href="/blog">Read the blog</Link>
                     </div>
                 </div>
                 <div className="not-found-graphic">
@@ -43,7 +33,7 @@ function NotFound() {
                     <p className="not-found-graphic-text">Lost in the build?</p>
                 </div>
             </div>
-        </section>
+        </main>
     );
 }
 

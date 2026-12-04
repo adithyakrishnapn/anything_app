@@ -3,7 +3,6 @@
 import React, { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { apiDelete, apiGet } from '../lib/api';
-import { isAuthed } from '../lib/auth';
 import { siteUrl } from '../helper/SiteHelper';
 
 const PAGE_LIMIT = 50;
@@ -18,7 +17,9 @@ function Blogs({ initialPosts, initialTotal, initialLimit, initialError = '' }) 
     const [canAddPost, setCanAddPost] = useState(false);
 
     useEffect(() => {
-        setCanAddPost(isAuthed());
+        apiGet('/auth/me')
+            .then((data) => setCanAddPost(['admin', 'editor'].includes(data?.user?.role)))
+            .catch(() => setCanAddPost(false));
     }, []);
 
     useEffect(() => {

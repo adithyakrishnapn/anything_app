@@ -5,6 +5,18 @@
   NEXT_TELEMETRY_DISABLED = "1"
 
 [[redirects]]
+  from = "http://anythingventures.in/*"
+  to = "https://www.anythingventures.in/:splat"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "http://www.anythingventures.in/*"
+  to = "https://www.anythingventures.in/:splat"
+  status = 301
+  force = true
+
+[[redirects]]
   from = "https://anythingventures.in/*"
   to = "https://www.anythingventures.in/:splat"
   status = 301

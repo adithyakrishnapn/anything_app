@@ -23,8 +23,10 @@ async function fetchJson(path) {
     return response.json();
 }
 
-export async function getBlogPage(page = 1, limit = 50) {
-    const data = await fetchJson(`/blogs?page=${page}&limit=${limit}`);
+export async function getBlogPage(page = 1, limit = 50, category) {
+    const query = new URLSearchParams({ page: String(page), limit: String(limit) });
+    if (category) query.set('category', category);
+    const data = await fetchJson(`/blogs?${query.toString()}`);
     const items = Array.isArray(data?.items)
         ? data.items
         : Array.isArray(data)
@@ -44,7 +46,12 @@ export async function getBlogPage(page = 1, limit = 50) {
                 status: blog.status,
                 publishedAt: blog.publishedAt,
                 createdAt: blog.createdAt,
-                readTime: blog.readTime
+                updatedAt: blog.updatedAt,
+                readTime: blog.readingTime || blog.readTime,
+                coverImage: blog.coverImage,
+                featuredImageAlt: blog.featuredImageAlt,
+                authorName: blog.authorName,
+                tags: blog.tags || []
             })),
         total: Number(data?.total || items.length),
         limit: Number(data?.limit || limit)
@@ -64,6 +71,7 @@ export async function getPublishedBlogBySlug(slug) {
     const data = await response.json();
     const blog = data?.blog || data;
 
+    if (data?.redirect) return { redirectTo: data.redirect };
     return blog?.status === 'published' ? blog : null;
 }
 
@@ -78,4 +86,43 @@ export async function getAllPublishedBlogs() {
     );
 
     return [...firstPage.items, ...remainingPages.flatMap((page) => page.items)];
+}
+
+export async function getPublishedCaseStudies() {
+    const data = await fetchJson('/case-studies');
+    return Array.isArray(data?.items) ? data.items : [];
+}
+
+export async function getPublishedCaseStudy(slug) {
+    const response = await fetch(getApiUrl(`/case-studies/${encodeURIComponent(slug)}`), {
+        next: { revalidate: 60 }
+    });
+    if (response.status === 404) return null;
+    if (!response.ok) {
+        throw new Error(`Case study API request failed with status ${response.status}.`);
+    }
+
+    const data = await response.json();
+    return data?.redirect ? { redirectTo: data.redirect } : data?.item || null;
+}
+
+export async function getPublishedClients() {
+    const data = await fetchJson('/clients');
+    return Array.isArray(data?.items) ? data.items : [];
+}
+
+export async function getBlogCategories() {
+    const data = await fetchJson('/blog-categories');
+    return Array.isArray(data?.items) ? data.items : [];
+}
+
+export async function getPublicSettings() {
+    const data = await fetchJson('/settings/public');
+    return data?.item || {};
+}
+
+export async function getRedirectForPath(path) {
+    const query = new URLSearchParams({ path }).toString();
+    const data = await fetchJson(`/redirects/resolve?${query}`);
+    return data?.destination || null;
 }

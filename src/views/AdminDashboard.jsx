@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
+import Link from 'next/link';
 import {
     ArrowUpRight,
     BarChart3,
@@ -257,6 +258,9 @@ function AdminDashboard() {
                         </p>
                     </div>
                     <div className="admin-hero-actions">
+                        <Link className="admin-secondary-button" href="/admin/content">
+                            Manage content
+                        </Link>
                         <button className="admin-primary-button" type="button" onClick={handleNewLead}>
                             <Plus size={16} /> New lead
                         </button>

@@ -1,18 +1,17 @@
 import About from '../../src/views/About';
+import { createMetadata } from '../../src/lib/seo';
+import { getPublishedClients } from '../../src/lib/server-api';
 
-export const metadata = {
-    title: { absolute: 'About | anythingventures Web Development Studio' },
+export const dynamic = 'force-dynamic';
+
+export const metadata = createMetadata({
+    title: 'About Anything Ventures | Software Development Team in India',
     description:
-        'Learn how anythingventures combines global talent with premium standards to build high-quality digital products for businesses.',
-    alternates: { canonical: '/about' },
-    openGraph: {
-        title: 'About anythingventures',
-        description:
-            'Global talent. Premium standards. Learn how we help businesses grow with world-class development.',
-        url: '/about'
-    }
-};
+        'Learn about Anything Ventures, a software development company in India building practical business systems, web applications, SaaS products, and websites.',
+    path: '/about'
+});
 
-export default function Page() {
-    return <About />;
+export default async function Page() {
+    const clients = await getPublishedClients();
+    return <About clients={clients} />;
 }

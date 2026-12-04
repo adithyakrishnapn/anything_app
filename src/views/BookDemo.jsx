@@ -126,7 +126,7 @@ const BookDemo = () => {
                                 Let's build something <span style={{ color: '#888' }}>extraordinary.</span>
                             </h1>
                             <p style={{ fontSize: '1.1rem', color: '#666', lineHeight: 1.6, marginBottom: '2rem' }}>
-                                Book a free 30-minute consultation. We'll discuss your business goals, show you relevant templates, and outline a strategy for your success.
+                                Book a free 30-minute consultation. We'll discuss your business goals, priorities, and a practical next step.
                             </p>
 
                             <div style={{

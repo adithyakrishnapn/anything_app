@@ -1,68 +1,56 @@
 # Anything Ventures website
 
-The website is built with Next.js App Router. Public marketing pages are prerendered, while blog listings and articles are rendered on the server from the Anything server API. Published blog content and metadata are included in the initial HTML response.
+The public website uses Next.js App Router and server-rendered pages. The sibling `anythinsServer` project provides the Express/Mongoose API and MongoDB-backed content administration.
 
-## Requirements
+## Local setup
 
-- Node.js 20.9 or later
-- npm
-- A reachable instance of the Anything server for blogs, admin features, demo requests, and analytics
+Requirements: Node.js 20.9+, npm, and MongoDB.
 
-## Local development
+1. Configure and start the API using [`../anythinsServer/README.md`](../anythinsServer/README.md).
+2. Copy `.env.example` to `.env.local` and set `NEXT_PUBLIC_API_BASE_URL` to the API origin, such as `http://localhost:4000`.
+3. Install and start the website:
 
-Create `.env.local` in the project root and configure the API and EmailJS values:
+   ```sh
+   npm install
+   npm run dev
+   ```
 
-```dotenv
-NEXT_PUBLIC_API_BASE_URL=https://your-anything-server.example
-NEXT_PUBLIC_EMAILJS_PUBLIC_KEY=your-emailjs-public-key
-NEXT_PUBLIC_EMAILJS_SERVICE_ID=your-emailjs-service-id
-NEXT_PUBLIC_EMAILJS_TEMPLATE_ID=your-emailjs-template-id
-```
+The local website runs at `http://localhost:3000`. Google Analytics and Search Console verification are optional and configured with `NEXT_PUBLIC_GA_MEASUREMENT_ID` and `NEXT_PUBLIC_GSC_VERIFICATION`.
 
-The API base URL should be the server origin; the app adds routes such as `/blogs` and `/leads`. The former `VITE_API_BASE_URL` and `VITE_EMAILJS_*` names remain supported as migration fallbacks. Restart the development server after changing environment variables.
+## Content and admin
 
-Install dependencies and start the development server:
+- Public routes include `/`, `/services` and its six service detail pages, `/about`, `/contact`, `/blog`, `/case-studies`, `/privacy-policy`, and `/terms`.
+- The private content workspace is `/admin/content`; `/adminlogin` is the login page. These routes use `noindex` metadata and are excluded from the sitemap. The robots policy also disallows `/admin`, `/adminlogin`, `/addblog`, and `/api`.
+- Admin/editor accounts are provisioned through the backend, not public registration. Use its one-time `create-admin` command for the first admin.
+- Seed content is deliberately unpublished and marked as draft. Replace `[ADD REAL DATA]` in the case-study template and legal details before publishing.
+- MongoDB models are the schema source; the backend seed script adds the starter categories, three draft posts, and a draft case-study template.
 
-```sh
-npm install
-npm run dev
-```
+## SEO verification
 
-The site is available at `http://localhost:3000`.
-
-## Production and deployment
-
-Build and run the production server with:
-
-```sh
-npm run build
-npm start
-```
-
-Configure the API and EmailJS environment variables in the hosting provider before building. Use a host that supports the Next.js server runtime; this app is not a static export because blog routes and the sitemap are generated dynamically. The existing Netlify configuration uses the Next.js runtime integration.
-
-For Vercel, the project framework is declared as Next.js in `vercel.json`. Set the Vercel project Root Directory to the directory containing this `package.json`, and clear any custom Output Directory override in Project Settings so Vercel can use the Next.js server output. Do not set the output directory to `dist`; that is the old Vite build folder.
-
-## Routes and SEO
-
-| Route | Rendering | Purpose |
-| --- | --- | --- |
-| `/`, `/about`, `/services`, `/templates`, `/book-demo` | Prerendered | Public marketing pages |
-| `/blogs` | Server-rendered | Published blog listing |
-| `/blogs/[slug]` | Server-rendered | Published article and Markdown body |
-| `/admin`, `/adminlogin`, `/addblog` | Interactive | Private dashboard and blog editor |
-| `/sitemap.xml`, `/robots.txt` | Dynamic / generated | Search engine discovery and crawl rules |
-
-Page titles, descriptions, Open Graph data, and canonical URLs use Next.js metadata. Article metadata, structured data, and the full Markdown body are generated from the server-fetched published blog. Blog API responses are cached for up to 60 seconds. Admin and editor routes are excluded from indexing.
-
-## Validation
+Run the frontend checks:
 
 ```sh
 npm run lint
 npm run build
-npm audit
+npm run start
 ```
 
-## What the Anything server does
+In another terminal, with the site and API reachable, run:
 
-The sibling `anythinsServer` project is the website's backend API, not its page renderer. It stores blogs and leads in MongoDB, provides blog and lead-management endpoints, handles admin authentication and refresh-token cookies, records page-view analytics, and serves sitemap data. Redis caching is optional. Helmet, CORS, and request rate limits provide HTTP hardening and abuse controls.
+```sh
+npm run verify:seo
+```
+
+The crawler reads `/sitemap.xml`, checks each listed URL for status, a unique 50–60 character title and 140–160 character description, exactly one H1, an absolute canonical, parseable JSON-LD, and image alt attributes. It also checks robots sitemap/disallow directives and verifies private routes are noindex and absent from the sitemap. To check a deployed preview, set `SEO_BASE_URL` to its origin.
+
+The automated crawler does not measure Lighthouse or Core Web Vitals. Run Lighthouse against the deployed or locally served production build and record the actual scores before release.
+
+## Hosting
+
+Deploy on a host that supports the Next.js server runtime; the sitemap and content routes are dynamic. Configure the API, analytics, and verification environment variables in the hosting provider. Configure canonical host redirects so `anythingventures.in` and HTTP requests reach `https://www.anythingventures.in` without an extra redirect. `next.config.mjs` includes the www/HTTPS and legacy route redirects; confirm the hosting proxy provides `x-forwarded-proto` for HTTPS enforcement.
+
+The frontend API uses a 60-second revalidation interval for database content and public site settings. Set the backend CORS origin to the exact public website origin. Stored content slug redirects are resolved by the Next.js proxy and return the configured 301/302 status.
+
+## Images and performance
+
+Public content images include explicit dimensions and alt text. Admin uploads use Google Cloud Storage; configure the backend GCS variables and a bucket policy that permits public reads for published assets. Do not upload sensitive files. Font loading and third-party analytics are deferred; provide valid GA/GSC IDs only when those services are configured.

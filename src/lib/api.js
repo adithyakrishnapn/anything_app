@@ -1,5 +1,3 @@
-import { clearAccessToken, getAccessToken, setAccessToken } from './auth';
-
 const API_BASE_URL = process.env.NEXT_PUBLIC_API_BASE_URL;
 
 const buildUrl = (path) => {
@@ -14,21 +12,13 @@ const refreshAccessToken = async () => {
     try {
         const response = await fetch(buildUrl('/auth/refresh'), {
             method: 'POST',
-            credentials: 'include'
+            credentials: 'include',
+            headers: { 'X-Requested-With': 'AnythingVentures' }
         });
-
-        if (!response.ok) {
-            return null;
-        }
-
-        const data = await response.json();
-        if (data?.accessToken) {
-            setAccessToken(data.accessToken);
-            return data.accessToken;
-        }
-        return null;
-    } catch {
-        return null;
+        return response.ok;
+    } catch (error) {
+        console.warn('Session refresh request failed.', error);
+        return false;
     }
 };
 
@@ -43,8 +33,8 @@ const parseResponse = async (response) => {
 };
 
 export const apiFetch = async (path, options = {}) => {
-    const token = getAccessToken();
     const headers = new Headers(options.headers || {});
+    const method = (options.method || 'GET').toUpperCase();
 
     if (
         !headers.has('Content-Type') &&
@@ -53,8 +43,8 @@ export const apiFetch = async (path, options = {}) => {
         headers.set('Content-Type', 'application/json');
     }
 
-    if (token) {
-        headers.set('Authorization', `Bearer ${token}`);
+    if (!['GET', 'HEAD', 'OPTIONS'].includes(method)) {
+        headers.set('X-Requested-With', 'AnythingVentures');
     }
 
     const config = {
@@ -65,13 +55,10 @@ export const apiFetch = async (path, options = {}) => {
 
     let response = await fetch(buildUrl(path), config);
 
-    if (response.status === 401) {
-        const newToken = await refreshAccessToken();
-        if (newToken) {
-            headers.set('Authorization', `Bearer ${newToken}`);
+    if (response.status === 401 && path !== '/auth/login' && path !== '/auth/refresh') {
+        const refreshed = await refreshAccessToken();
+        if (refreshed) {
             response = await fetch(buildUrl(path), { ...config, headers });
-        } else {
-            clearAccessToken();
         }
     }
 

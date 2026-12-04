@@ -1,14 +1,9 @@
-'use client';
-
-import React from 'react';
-import { motion as Motion } from 'framer-motion';
-
 const Process = () => {
     const steps = [
-        { num: '01', title: 'Free Demo', desc: 'Request a demo and we build a custom homepage for you to review.' },
-        { num: '02', title: 'Design Approval', desc: 'Refine the design until it perfectly matches your vision.' },
-        { num: '03', title: 'Development', desc: 'We code your site using the latest technologies for speed and SEO.' },
-        { num: '04', title: 'Launch', desc: 'We deploy your site and ensure everything runs smoothly.' },
+        { num: '01', title: 'Understand', desc: 'Map the users, workflow, existing tools, and business constraints.' },
+        { num: '02', title: 'Scope', desc: 'Agree on the first release, acceptance criteria, and open questions.' },
+        { num: '03', title: 'Build and review', desc: 'Deliver working increments and test them against real user journeys.' },
+        { num: '04', title: 'Launch and learn', desc: 'Prepare the release, hand over the system, and prioritize improvements.' },
     ];
 
     return (
@@ -16,7 +11,7 @@ const Process = () => {
             <div className="container">
                 <div style={{ textAlign: 'center', marginBottom: '4rem' }}>
                     <h2 style={{ fontSize: '2.5rem', marginBottom: '1rem' }}>How It Works</h2>
-                    <p style={{ color: '#666' }}>Simple, transparent, and risk-free.</p>
+                    <p style={{ color: '#666' }}>A clear process with scope and trade-offs discussed up front.</p>
                 </div>
 
                 <div style={{ position: 'relative' }}>
@@ -39,13 +34,9 @@ const Process = () => {
                         position: 'relative',
                         zIndex: 1
                     }}>
-                        {steps.map((step, index) => (
-                            <Motion.div
-                                key={index}
-                                initial={{ opacity: 0, y: 20 }}
-                                whileInView={{ opacity: 1, y: 0 }}
-                                viewport={{ once: true }}
-                                transition={{ delay: index * 0.2 }}
+                        {steps.map((step) => (
+                            <div
+                                key={step.num}
                                 style={{ textAlign: 'center', background: '#fff', padding: '1rem' }}
                             >
                                 <div style={{
@@ -67,7 +58,7 @@ const Process = () => {
                                 </div>
                                 <h3 style={{ fontSize: '1.2rem', marginBottom: '0.8rem' }}>{step.title}</h3>
                                 <p style={{ color: '#666', fontSize: '0.9rem', lineHeight: 1.5 }}>{step.desc}</p>
-                            </Motion.div>
+                            </div>
                         ))}
                     </div>
                 </div>

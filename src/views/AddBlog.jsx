@@ -4,7 +4,6 @@ import React, { useEffect, useMemo, useState } from 'react';
 import { usePathname, useParams, useRouter } from 'next/navigation';
 import ReactMarkdown from 'react-markdown';
 import { apiDelete, apiGet, apiPost, apiPut } from '../lib/api';
-import { getAccessToken } from '../lib/auth';
 
 function AddBlog() {
     const router = useRouter();
@@ -29,13 +28,11 @@ function AddBlog() {
 
     useEffect(() => {
         const checkAuth = async () => {
-            if (!getAccessToken()) {
-                router.replace(`/adminlogin?from=${encodeURIComponent(pathname)}`);
-                return;
-            }
-
             try {
-                await apiGet('/auth/me');
+                const data = await apiGet('/auth/me');
+                if (!['admin', 'editor'].includes(data?.user?.role)) {
+                    throw new Error('Admin access required.');
+                }
             } catch {
                 router.replace(`/adminlogin?from=${encodeURIComponent(pathname)}`);
             }

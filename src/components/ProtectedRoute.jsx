@@ -2,7 +2,6 @@
 
 import React, { useEffect, useState } from 'react';
 import { usePathname, useRouter } from 'next/navigation';
-import { clearAccessToken, getAccessToken } from '../lib/auth';
 import { apiGet } from '../lib/api';
 
 function ProtectedRoute({ children }) {
@@ -14,16 +13,17 @@ function ProtectedRoute({ children }) {
         let cancelled = false;
 
         const checkAuthorization = async () => {
-            if (!getAccessToken()) {
-                router.replace(`/adminlogin?from=${encodeURIComponent(pathname)}`);
-                return;
-            }
-
             try {
-                await apiGet('/auth/me');
+                const data = await apiGet('/auth/me');
+                if (!['admin', 'editor'].includes(data?.user?.role)) {
+                    throw new Error('Admin access required.');
+                }
+                if (data.user.role === 'editor' && pathname === '/admin') {
+                    router.replace('/admin/content');
+                    return;
+                }
                 if (!cancelled) setAuthorized(true);
             } catch {
-                clearAccessToken();
                 router.replace(`/adminlogin?from=${encodeURIComponent(pathname)}`);
             }
         };

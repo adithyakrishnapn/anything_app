@@ -4,9 +4,8 @@ import React, { useState, useEffect } from 'react';
 import { Menu, X, ArrowRight } from 'lucide-react';
 import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
-import { motion as Motion, AnimatePresence } from 'framer-motion';
 import { apiPost } from '../lib/api';
-import { clearAccessToken, isAuthed } from '../lib/auth';
+import { apiGet } from '../lib/api';
 
 const Navbar = () => {
     const [isOpen, setIsOpen] = useState(false);
@@ -25,16 +24,18 @@ const Navbar = () => {
 
     useEffect(() => {
         setIsOpen(false);
-        setAuthed(isAuthed());
+        if (!pathname.startsWith('/admin')) return;
+        apiGet('/auth/me')
+            .then((data) => setAuthed(['admin', 'editor'].includes(data?.user?.role)))
+            .catch(() => setAuthed(false));
     }, [pathname]);
 
     const handleLogout = async () => {
         try {
             await apiPost('/auth/logout');
         } catch (error) {
-            console.warn('Logout request failed; clearing the local session.', error);
+            console.warn('Logout request failed.', error);
         } finally {
-            clearAccessToken();
             setAuthed(false);
             router.replace('/adminlogin');
         }
@@ -44,8 +45,8 @@ const Navbar = () => {
         { name: 'Home', path: '/' },
         { name: 'Services', path: '/services' },
         { name: 'About', path: '/about' },
-        { name: 'Templates', path: '/templates' },
-        { name: 'Blogs', path: '/blogs' },
+        { name: 'Case studies', path: '/case-studies' },
+        { name: 'Blog', path: '/blog' },
     ];
 
     const navStyles = {
@@ -79,6 +80,7 @@ const Navbar = () => {
 
     return (
         <>
+            <header className="site-header">
             <nav style={navStyles} className="navbar">
                 <div style={containerStyle} className="navbar-container">
                     <Link href="/" style={logoStyle} className="navbar-logo">
@@ -139,6 +141,7 @@ const Navbar = () => {
                     </button>
                 </div>
             </nav>
+            </header>
 
             <style>{`
                 @media (max-width: 768px) {
@@ -148,29 +151,32 @@ const Navbar = () => {
                 @media (min-width: 769px) {
                     .mobile-toggle { display: none !important; }
                 }
+                @keyframes mobile-menu-enter {
+                    from { opacity: 0; transform: translateY(-20px); }
+                    to { opacity: 1; transform: translateY(0); }
+                }
+                @media (prefers-reduced-motion: no-preference) {
+                    .mobile-menu-overlay { animation: mobile-menu-enter 0.2s ease-out; }
+                }
             `}</style>
 
             {/* Mobile Menu Overlay */}
-            <AnimatePresence>
-                {isOpen && (
-                    <Motion.div
-                        initial={{ opacity: 0, y: -20 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        exit={{ opacity: 0, y: -20 }}
-                        transition={{ duration: 0.2 }}
-                        style={{
-                            position: 'fixed',
-                            top: 0,
-                            left: 0,
-                            width: '100%',
-                            height: '100vh',
-                            background: '#fff',
-                            zIndex: 999,
-                            paddingTop: '80px',
-                            paddingLeft: '2rem',
-                            paddingRight: '2rem'
-                        }}
-                    >
+            {isOpen && (
+                <div
+                    className="mobile-menu-overlay"
+                    style={{
+                        position: 'fixed',
+                        top: 0,
+                        left: 0,
+                        width: '100%',
+                        height: '100vh',
+                        background: '#fff',
+                        zIndex: 999,
+                        paddingTop: '80px',
+                        paddingLeft: '2rem',
+                        paddingRight: '2rem'
+                    }}
+                >
                         <ul style={{ display: 'flex', flexDirection: 'column', gap: '2rem' }}>
                             {navLinks.map((link) => (
                                 <li key={link.name}>
@@ -250,9 +256,8 @@ const Navbar = () => {
                                 )}
                             </div>
                         </ul>
-                    </Motion.div>
-                )}
-            </AnimatePresence>
+                </div>
+            )}
         </>
     );
 };
